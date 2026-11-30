@@ -28,12 +28,13 @@ export const START_READING_RE = new RegExp(
 const VULGAR_EN_RE = new RegExp(
   [
     String.raw`\b(?:f+u+c+k+(?:ing|ed|er|ers|off)?|fck+|fuk+|motherfucker(?:s)?|mfer|stfu|gtfo|wtf)\b`,
+    String.raw`(?:^|\s)f\*{2,}(?=\s|$)`,
     String.raw`\b(?:bullshit|shitty|shithead|dipshit|shit)\b`,
     String.raw`\b(?:bitch(?:es|ing|y)?|son\s+of\s+a\s+bitch|bastard(?:s)?|asshole(?:s)?|dumbass(?:es)?|jackass(?:es)?)\b`,
     String.raw`\b(?:cunt(?:s)?|dickhead(?:s)?|dick(?:s)?|cock(?:s)?|pussy|whore(?:s)?|slut(?:s)?|douche(?:bag)?)\b`,
     String.raw`\b(?:idiot(?:s)?|moron(?:s)?|retard(?:ed|s)?|imbecile(?:s)?)\b`,
     String.raw`\b(?:porn|pornography|hentai|nude(?:s)?|sexting|horny|boob(?:s)?|tits|masturbat(?:e|ing|ion))\b`,
-    String.raw`\b(?:go\s+to\s+hell|screw\s+you|piss\s+off|shut\s+the\s+fuck\s+up|you\s+suck|suck\s+my)\b`,
+    String.raw`\b(?:screw\s+you|piss\s+off|shut\s+the\s+fuck\s+up|you\s+suck|suck\s+my)\b|^\s*(?:please\s+|just\s+)?go\s+to\s+hell[\s!.]*$`,
   ].join('|'),
   'i',
 );

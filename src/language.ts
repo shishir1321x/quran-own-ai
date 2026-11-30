@@ -60,7 +60,7 @@ const STRONG_BANGLISH = new Set([
   'osthir', 'bhari', 'rege', 'chagol', 'goru', 'pacche', 'khabo', 'khida',
   'porashona', 'porashonay', 'khabar', 'brishti', 'gorom', 'thanda', 'boshate', 'biroktikor', 'jhamela', 'chinta', 'chakri', 'bhul', 'vul', 'shonaw', 'dekhi',
   // a little conversation ("kemon acho", "valo achi", "ki koro", "valo theko", "pore kotha hobe")
-  'achi', 'acho', 'aso', 'asen', 'achis', 'achho', 'achhi', 'kmn', 'kmon', 'koro', 'korcho', 'korchen', 'korchis',
+  'achi', 'acho', 'achho', 'aso', 'asen', 'achis', 'acis', 'paros', 'achhi', 'kmn', 'kmon', 'koro', 'korcho', 'korchen', 'korchis',
   'khobor', 'khbr', 'obostha', 'obosta', 'theko', 'thakben', 'thakun', 'thako', 'acha', 'accha', 'achha', 'thik',
   'kotha', 'laglo', 'dukkhito', 'khoda', 'bidai', 'vlo', 'bhlo', 'jacche', 'porichito',
   'atmohotta', 'atmahatya', 'morte', 'bachte', 'nijeke',
@@ -149,6 +149,10 @@ export function detectLanguage(text: string): Lang {
     }
   }
   if (best === 'en' && bestCount > 0 && isBanglish(text)) {
+    return 'bn';
+  }
+  const bnCount = (text.match(SCRIPT_LETTERS.bn) ?? []).length;
+  if (best === 'en' && bnCount >= 4 && /\b(?:chatgpt|openai|gemini|ielts|pdf|mp3|whatsapp|facebook|wifi|youtube)\b/i.test(text)) {
     return 'bn';
   }
   return best; // stays 'en' when no letter was found

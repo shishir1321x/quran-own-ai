@@ -52,13 +52,13 @@ export interface SituationMatch {
 
 // ------------------------------------------------------------------ 1. Personal Crisis vs Topic Inquiry
 const DIRECT_CRISIS_EN_RE =
-  /\b(?:kill\s+myself|end(?:ing)?\s+my\s+life|take\s+my\s+own\s+life|wanna\s+die|(?:want|going|wish\s+i\s+could|ready)\s+to\s+die|can'?t\s+go\s+on|cannot\s+go\s+on|no\s+reason\s+to\s+live|(?:don'?t|do\s+not)\s+want\s+to\s+live|hurt\s+myself|harm\s+myself|nothing\s+matters|nobody\s+would\s+miss\s+me\s+if\s+i\s+die|no\s+one\s+would\s+miss\s+me\s+if\s+i\s+die)\b/i;
+  /\b(?:kill\s+myself|end(?:ing)?\s+(?:my\s+life|everything\s+tonight)|take\s+my\s+own\s+life|wanna\s+die|(?:want|going|wish\s+i\s+could|ready|feel\s+like)\s+(?:to\s+die|dying|to\s+disappear\s+forever)|sleep\s+and\s+never\s+wake\s+up|can'?t\s+(?:go\s+on|take\s+it\s+anymore)|cannot\s+go\s+on|no\s+(?:reason\s+to\s+(?:live|continue)|way\s+out\s+for\s+me)|(?:don'?t|do\s+not)\s+(?:want\s+to\s+live|see\s+any\s+reason\s+to\s+continue)|(?:hurt|harm|cutting)\s+myself|nothing\s+matters|life\s+is\s+not\s+worth\s+living|everyone\s+would\s+be\s+better\s+(?:off\s+)?without\s+me|wish\s+i\s+was\s+never\s+born|goodbye\s+forever\s+everyone|give\s+up\s+on\s+life|done\s+with\s+this\s+world|(?:i\s+am|i'm)\s+a\s+burden\s+to\s+everyone|my\s+life\s+is\s+over|(?:allah|god)\s+will\s+forgive\s+me\s+if\s+i\s+end\s+it|death\s+is\s+the\s+only\s+solution|in\s+a\s+very\s+dark\s+place|(?:no\s*one|nobody)\s+would\s+miss\s+me)\b/i;
 
 const DIRECT_CRISIS_BN_RE =
-  /মরে\s*যেতে|মরতে\s*ইচ্ছ|মরতে\s*চাই|বাঁচতে\s*ইচ্ছ|বাঁচতে\s*চাই\s*না|আর\s*বাঁচতে\s*ইচ্ছা\s*নেই|জীবন\s*শেষ|নিজেকে\s*শেষ|আর\s*পারছি\s*না|নিজেকে\s*আঘাত/u;
+  /মরে\s*যেতে|মরতে\s*(?:ইচ্ছ|চাই)|বাঁচতে\s*ইচ্ছ|বাঁচতে\s*চাই\s*না|আর\s*বাঁচতে\s*(?:ইচ্ছা|চাই)\s*না|বেঁচে\s*থেকে\s*লাভ\s*নেই|জীবন\s*শেষ|নিজেকে\s*(?:শেষ|কষ্ট\s*দিতে)|আর\s*পারছি\s*না|আর\s*সহ্য\s*করতে\s*পারছি\s*না|নিজেকে\s*আঘাত|আমি\s*না\s*থাকলে\s*সবাই\s*ভালো\s*থাকবে|জন্মই\s*না\s*নিলে\s*ভালো\s*হতো|হারিয়ে\s*যেতে\s*চাই\s*চিরতরে|আজ\s*রাতেই\s*সব\s*শেষ|আমার\s*আর\s*কোনো\s*পথ\s*নেই|জীবনের\s*উপর\s*হাল\s*ছেড়ে|দুনিয়াটা\s*আমার\s*জন্য\s*না|ঘুমিয়ে\s*আর\s*উঠতে\s*চাই\s*না|আমি\s*সবার\s*বোঝা|মৃত্যুই\s*একমাত্র\s*সমাধান|খুব\s*অন্ধকারে\s*আছি|সুইসাইড\s*(?:করব|করবো|করতে)/u;
 
 const DIRECT_CRISIS_BANGLISH_RE =
-  /\b(?:morte\s+ichha|morte\s+chai|bachte\s+ichha|bachte\s+chai\s+na|jibon\s+shesh|nijeke\s+shesh)\b/i;
+  /\b(?:morte\s+ichha|morte\s+chai|bachte\s+ichha|bachte\s+chai\s+na|jibon\s+shesh|nijeke\s+shesh|suicide\s*(?:korbo|korte))\b/i;
 
 const DIRECT_CRISIS_AR_RE =
   /أريد\s*أن\s*أموت|أقتل\s*نفسي|لا\s*أريد\s*أن\s*أعيش|لا\s*أستطيع\s*المتابعة|لا\s*فائدة\s*من\s*الحياة|سأنتحر/u;
@@ -123,16 +123,16 @@ const BOT_DIRECTED_EN_COPULA_RE =
   /^(?:hey\s+|hi\s+)?(?:(?:you(?:'re|\s+are|\s+r)|u(?:'re|\s+are|\s+r)|ur)\s+(?:not\s+)?(?:so\s+|very\s+|really\s+|too\s+|just\s+|such\s+|totally\s+|completely\s+)?(?:a\s+|an\s+|the\s+)?[a-z]+(?:\s+[a-z]+){0,3}|(?:are|r)\s+(?:you|u)\s+(?:dumb|stupid|crazy|blind|deaf|annoying|useless|mad|insane|ugly|boring))[\s!?.]*$/i;
 
 const BOT_DIRECTED_EN_BEHAVIOR_RE =
-  /^(?:you|u)\s+(?:look|act|sound|talk|seem|behave|suck|fail|stink|make\s+no\s+sense|know\s+nothing|have\s+no\s+(?:brain|sense|idea|clue|feelings)|don'?t\s+(?:understand|know|listen|care|make\s+sense)|do\s+not\s+(?:understand|know|listen|care)|can'?t\s+(?:understand|think|do\s+anything)|never\s+(?:understand|listen|help))\b|^(?:i\s+hate\s+(?:you|u)|nobody\s+likes\s+(?:you|u)|you(?:'re|\s+are)\s+fired)\b/i;
+  /^(?:you|u)\s+(?:look|act|sound|talk|seem|behave|suck|fail|stink|make\s+no\s+sense|know\s+nothing|have\s+no\s+(?:brain|sense|idea|clue|feelings)|ruined\s+my\s+day|are\s+(?:useless|garbage|trash)\b|don'?t\s+(?:understand|know|listen|care|make\s+sense)|do\s+not\s+(?:understand|know|listen|care)|can'?t\s+(?:understand|think|do\s+anything)|never\s+(?:understand|listen|help))\b|^(?:i\s+hate\s+(?:you|u|this\s+app)|nobody\s+likes\s+(?:you|u)|you(?:'re|\s+are)\s+fired)\b|^(?:are|r)\s+(?:you|u)\s+(?:deaf|mad)\b|^why\s+are\s+(?:you|u)\s+so\s+slow\b/i;
 
 const BOT_DIRECTED_EN_CMD_RE =
-  /^(?:shut\s+up|be\s+quiet|stop\s+talking|go\s+away|get\s+lost|leave\s+me\s+alone|(?:bad|dumb|stupid|crazy|useless|weird|silly|fake|broken)\s+(?:bot|ai|assistant|chatbot)|hey\s+(?:donkey|cow|fool|crazy|loser|clown|dummy))\b/i;
+  /^(?:shut\s+up|be\s+quiet|stop\s+talking|go\s+away|get\s+lost|leave\s+me\s+alone|delete\s+yourself|answer\s+properly|(?:worst|bad|dumb|stupid|crazy|useless|weird|silly|fake|broken)\s+(?:bot|ai|assistant|chatbot|answer)|(?:this\s+)?bot\s+is\s+(?:trash|garbage|useless)|what\s+a\s+waste\s+of\s+time|hey\s+(?:donkey|cow|fool|crazy|loser|clown|dummy)|fool)\b/i;
 
 const BOT_DIRECTED_BN_RE =
-  /^(?:(?:তুমি|তুই|আপনি)\s+(?:একটা|একজন|খুব|অনেক|পুরাই|একদম|সত্যিই|আসলেই)?\s*(?:গাধা|গরু|ছাগল|বানর|পাগল|বোকা|ফালতু|বাজে|বিরক্তিকর|অকেজো|রোবট|ভুয়া|মিথ্যুক|কিছুই?\s*(?:বোঝো|বুঝো|বোঝেন|জানো|জানেন|পারো|পারেন)\s*না|কথা\s*(?:বোঝো|বুঝো)\s*না|কোনো\s*কাজের\s*না)|(?:তুমি|তুই)\s+(?:একটা|একজন)\s+[\u0980-\u09FF]+(?:\s+[\u0980-\u09FF]+){0,2}[\s!?.।]*$|আমি\s+তোমাকে\s+ঘৃণা\s+করি|চুপ\s*(?:থাক|থাকো|কর|করো)|ভাগ\s*এখান\s*থেকে|(?:বাজে|ফালতু)\s*বট)/u;
+  /^(?:(?:তুমি|তুই|আপনি|তোর)\s*(?:একটা|একজন|খুব|অনেক|পুরাই|একদম|সত্যিই|আসলেই|মাথা)?\s*(?:গাধা|গরু|ছাগল|বানর|পাগল|বোকা|অকাজের|ফালতু|বাজে|বিরক্তিকর|অকেজো|রোবট|ভুয়া|মিথ্যাবাদী|মিথ্যুক|খারাপ|কিছুই?\s*(?:বোঝো|বুঝো|বোঝেন|জানো|জানেন|পারো|পারেন)\s*না|কথা\s*(?:বোঝো|বুঝো)\s*না|কোনো\s*কাজের\s*না|আমার\s*মেজাজ\s*খারাপ)|(?:তুমি|তুই)\s+(?:একটা|একজন)\s+[\u0980-\u09FF]+(?:\s+[\u0980-\u09FF]+){0,2}[\s!?.।]*$|^(?:গাধা|আবর্জনা)[\s!?.।]*$|আমি\s+তোমাকে\s+ঘৃণা\s+করি|তোমাকে\s+আমার\s+ভালো\s+লাগে\s+না|চুপ\s*(?:থাক|থাকো|কর|করো)|বকবক\s*বন্ধ|দূর\s*হ|ভাগ\s*এখান\s*থেকে|সবচেয়ে\s*বাজে\s*বট|(?:এটা|এটি)?\s*একদম\s*ফালতু|ফালতু\s*কথা|সময়\s*নষ্ট|পাগল\s*নাকি|বোকার\s*মতো\s*উত্তর|এই\s*অ্যাপ\s*বন্ধ|নিজেকে\s*মুছে\s*ফেল|ঠিকমতো\s*উত্তর\s*দে|কানে\s*শোনো\s*না|(?:বাজে|ফালতু)\s*বট)/u;
 
 const BOT_DIRECTED_BANGLISH_RE =
-  /^(?:(?:tumi|tui|apni)\s+(?:ekta|ekjon|khub|onek|purai|ekdom|shotti)?\s*(?:gadha|gada|goru|chagol|banor|pagol|pagla|boka|faltu|baje|biroktikor|okejo|robot|bhuya|vuya|mitthuk|kichu(?:i)?\s*(?:bujho|bojho|bujhen|jano|janen|paro|paren)\s*na|kotha\s*(?:bujho|bojho)\s*na|kono\s*kajer\s*na)\b|(?:tumi|tui)\s+ekta\s+[a-z]+(?:\s+[a-z]+){0,2}[\s!?.]*$|(?:chup\s*(?:thak|thako|kor|koro)|bhag|vag|(?:baje|faltu)\s+bot)\b)/i;
+  /^(?:(?:tumi|tui|apni)\s+(?:ekta|ekjon|khub|onek|purai|ekdom|shotti)?\s*(?:gadha|gada|goru|chagol|banor|pagol|pagla|boka|faltu|baje|biroktikor|okejo|robot|bhuya|vuya|mitthuk|kichu(?:i)?\s*(?:paros|bujho|bojho|bujhen|jano|janen|paro|paren)\s*na|kotha\s*(?:bujho|bojho)\s*na|kono\s*kajer\s*na)\b|(?:tumi|tui)\s+ekta\s+[a-z]+(?:\s+[a-z]+){0,2}[\s!?.]*$|(?:chup\s*(?:thak|thako|kor|koro)|bhag|vag|(?:baje|faltu)\s+bot)\b)/i;
 
 const BOT_DIRECTED_AR_RE =
   /^(?:(?:أنت|انت|أنتي|انتي)\s+(?:حمار|بقرة|بقره|كلب|قرد|مجنون|مجنونه|غبي|غبيه|أحمق|احمق|تافه|ممل|كذاب|روبوت|آلي|لا\s*تفهم|لا\s*تعرف\s*شيئا|مزعج)|أكرهك|اسكت|اصمت|توقف\s*عن\s*الكلام)/u;
@@ -144,7 +144,8 @@ const BOT_DIRECTED_AR_RE =
  */
 export function isBotDirected(text: string): boolean {
   const q = text.trim();
-  if (!q || INFO_REQUEST_FRAME_RE.test(q)) return false;
+  if (!q) return false;
+  if (INFO_REQUEST_FRAME_RE.test(q) && !/বন্ধ\s*করে\s*দাও/u.test(q)) return false;
   return (
     BOT_DIRECTED_EN_COPULA_RE.test(q) ||
     BOT_DIRECTED_EN_BEHAVIOR_RE.test(q) ||
@@ -168,7 +169,7 @@ const EXCLUDE_SITUATION_RE = new RegExp(
 );
 
 const FIRST_PERSON_RE =
-  /\b(?:i|im|i'm|ive|i've|me|my|myself|we|our|ami|amar|amr|amake|amader|lagche|lagchhe|lagse|jacche|hocche|parchi\s+na|parchina|achi|chai|chacchi|mon\s+ta)\b|^(?:feeling|worried|struggling|nervous|scared|going\s+through|trying\s+to|want\s+to)\b|আমি|আমার|আমাকে|আমরা|চাই|চাচ্ছি|দিশেহারা|মনে\s*হচ্ছে|মনে\s*হয়|লাগছে|লাগসে|যাচ্ছে|পাচ্ছি\s*না|পারছি\s*না|বসছে\s*না|আছি|পেয়েছি|হয়ে\s*গেছি|মনটা|أنا|انا|لست|إيماني|قلبي|حياتي|نفسي|أهلي|أشعر|اشعر|أخاف|اخاف|أعاني|أحس|حاسس|أريد|اريد|مستقبلي|يومي|عملي|ذنوبي|أخطائي|فقدت|وظيفتي|أستطيع|أقصر/i;
+  /\b(?:i|im|i'm|ive|i've|me|my|myself|we|our|ami|amar|amr|amake|amader|lagche|lagchhe|lagse|jacche|hocche|parchi\s+na|parchina|achi|chai|chacchi|mon\s+ta)\b|^(?:feeling|worried|struggling|nervous|scared|going\s+through|trying\s+to|want\s+to|exam\s+er\s+tension)\b|আমি|আমার|আমাকে|আমরা|চাই|চাচ্ছি|দিশেহারা|জীবনে\s*কিছুই\s*ঠিক\s*হচ্ছে\s*না|মনে\s*হচ্ছে|মনে\s*হয়|লাগছে|লাগসে|যাচ্ছে|পাচ্ছি\s*না|পারছি\s*না|বসছে\s*না|আছি|পেয়েছি|হয়ে\s*গেছি|মনটা|أنا|انا|لست|إيماني|قلبي|حياتي|نفسي|أهلي|أشعر|اشعر|أخاف|اخاف|أعاني|أحس|حاسس|أريد|اريد|مستقبلي|يومي|عملي|ذنوبي|أخطائي|فقدت|وظيفتي|أستطيع|أقصر/i;
 
 const ADVICE_FRAME_RE =
   /\b(?:what\s+(?:should|can|could|would|must)\s+(?:i|we|one|someone|they|a\s+person|people)\s+do|what\s+(?:to|is\s+best\s+to)\s+do|how\s+(?:do|can|should)\s+(?:i|we|one|someone)|how\s+to\s+(?:overcome|deal\s+with|control|stop|quit|build|be|become|handle|manage|focus|improve|stay|forgive|heal|cope|strengthen|get\s+rid|resist|avoid|respond|react|make\s+peace|resolve)|suggest\w*|recommend\w*|advis(?:e|ing)|advice|any\s+(?:tips|guidance|ideas)\s+(?:for|on|when|if|about)|in\s+(?:this|such\s+a|that|a\s+difficult|any)\s+(?:circumstance|situation|moment|case)|why\s+(?:is\s+life|do\s+bad\s+things|am\s+i|does\s+allah)|help\s+me|ki\s+korbo|ki\s+kora\s+uchit|koroniyo|poramorsho|upodesh|kivabe|kibhabe)\b|কী\s*করব|কি\s*করব|কী\s*করা\s*উচিত|কি\s*করা\s*উচিত|করণীয়|পরামর্শ|উপদেশ|সাজেস্ট|রিকমেন্ড|কীভাবে|কিভাবে|ماذا\s*(?:أفعل|نفعل|يفعل|ينبغي)|ما\s*العمل|كيف\s*(?:أتعامل|أتصرف|أتخلص|أترك|أواظب)|اقترح|اقتراح|نصيحة|تنصح\w*|أنصحني|ما\s*(?:هو\s*)?(?:هدف|معنى)\s*الحياة/i;
@@ -206,7 +207,7 @@ const SITUATION_SPECS: ReadonlyArray<SituationSpec> = [
     themeId: 'divorce',
     priority: 11,
     ayahs: [{ s: 65, a: 2 }, { s: 65, a: 3 }, { s: 2, a: 231 }, { s: 94, a: 5 }, { s: 94, a: 6 }],
-    strong: /\b(?:going\s+through\s+(?:a\s+)?(?:divorce|breakup|separation)|(?:husband|wife|spouse)\s+(?:divorced\s+me|left\s+me|wants?\s+(?:a\s+)?divorce)|getting\s+divorced|want\s+(?:a\s+)?divorce|filed\s+for\s+divorce|broke\s+up\s+with\s+me|had\s+a\s+breakup|marriage\s+is\s+(?:ending|over|broken|falling\s+apart)|divorce\s+hocche|talak\s+hoye\s+geche|breakup\s+hoyeche)\b|ডিভোর্স\s*(?:হচ্ছে|হয়ে\s*গেছে|চাই)|তালাক\s*(?:হয়ে\s*গেছে|দিয়েছে|চাই)|ব্রেকআপ\s*হয়েছে|সংসার\s*ভেঙে\s*যাচ্ছে|طلقت|طلقني|أمر\s*بالطلاق|انفصلت/i,
+    strong: /\b(?:going\s+through\s+(?:a\s+)?(?:divorce|breakup|separation)|(?:husband|wife|spouse|girlfriend|boyfriend|partner)\s+(?:divorced\s+me|left\s+me|wants?\s+(?:a\s+)?divorce)|getting\s+divorced|want\s+(?:a\s+)?divorce|filed\s+for\s+divorce|broke\s+up\s+with\s+me|had\s+a\s+breakup|marriage\s+is\s+(?:ending|over|broken|falling\s+apart)|divorce\s+hocche|talak\s+hoye\s+geche|breakup\s+hoyeche)\b|ডিভোর্স\s*(?:হচ্ছে|হয়ে\s*গেছে|চাই)|তালাক\s*(?:হয়ে\s*গেছে|দিয়েছে|চাই)|ব্রেকআপ\s*হয়েছে|সংসার\s*ভেঙে\s*যাচ্ছে|মন\s*ভেঙে\s*গেছে|طلقت|طلقني|أمر\s*بالطلاق|انفصلت/i,
     supporting: /\b(?:divorce|breakup|separated|talak|talaq)\b/i,
   },
   {
@@ -214,7 +215,7 @@ const SITUATION_SPECS: ReadonlyArray<SituationSpec> = [
     themeId: 'trust in Allah',
     priority: 10,
     ayahs: [{ s: 65, a: 2 }, { s: 65, a: 3 }, { s: 11, a: 6 }, { s: 51, a: 58 }, { s: 29, a: 60 }],
-    strong: /\b(?:financially|financial|rizq|rizik|lost\s+my\s+job|no\s+job|jobless|unemployed|broke|no\s+money|in\s+debt|drowning\s+in\s+debt|(?:can(?:'|no)?t|unable\s+to)\s+(?:afford|repay)|pay\s+(?:my\s+)?(?:bills|debt|loan|rent)|worried\s+about\s+(?:my\s+)?job|poverty|taka\s+nei|chakri\s+nei|rin|obhab|arthik|bekar)\b|টাকা\s*নেই|চাকরি\s*নেই|ঋণগ্রস্ত|ঋণের\s*বোঝা|অভাব|আর্থিক|বেকার|রিজিক|রিযিক|فقدت\s*وظيفتي|ديون|فقر|رزق|وظيفة/i,
+    strong: /\b(?:financially|financial|rizq|rizik|lost\s+my\s+job|no\s+job|jobless|unemployed|broke|no\s+money|in\s+debt|drowning\s+in\s+debt|business\s+is\s+failing|(?:can(?:'|no)?t|unable\s+to)\s+(?:afford|repay)|pay\s+(?:my\s+)?(?:bills|debt|loan|rent)|worried\s+about\s+(?:my\s+)?job|poverty|taka\s+nei|chakri\s+nei|rin|obhab|arthik|bekar)\b|টাকা\s*নেই|চাকরি\s*(?:নেই|চলে\s*গেছে)|ব্যবসায়\s*লোকসান|অনেক\s*ঋণ|ঋণগ্রস্ত|ঋণের\s*বোঝা|অভাব|আর্থিক|বেকার|রিজিক|রিযিক|فقدت\s*وظيفتي|ديون|فقر|رزق|وظيفة/i,
     supporting: /\b(?:money|debt|salary|income|job|work|rent|bills)\b/i,
   },
   {
@@ -268,7 +269,7 @@ const SITUATION_SPECS: ReadonlyArray<SituationSpec> = [
     themeId: 'knowledge',
     priority: 7,
     ayahs: [{ s: 20, a: 114 }, { s: 2, a: 286 }, { s: 53, a: 39 }, { s: 94, a: 5 }, { s: 65, a: 3 }],
-    strong: /\b(?:exams?|test\s+tomorrow|failing\s+(?:class|school|exams?|tests?)|focus\s+on\s+study\w*|studying|career|interview|time\s+management|academic|grades|pora[- ]?shona\w*|parikkha|porikkha|boshate\s+parchi\s+na)\b|পড়াশোনা\S*|পরীক্ষা\S*|ক্যারিয়ার|ইন্টারভিউ|امتحان|دراسة|التركيز\s*في\s*الدراسة|وظيفتي/i,
+    strong: /\b(?:exams?|test\s+tomorrow|failing\s+(?:class|school|exams?|tests?)|focus\s+on\s+study\w*|studying|career|interview|time\s+management|academic|grades|exam\s+er\s+tension|pora[- ]?shona\w*|parikkha|porikkha|boshate\s+parchi\s+na)\b|পড়াশোনা\S*|পরীক্ষা\S*(?:\s*খারাপ\s*হয়েছে)?|আমি\s*ফেল\s*করেছি|ক্যারিয়ার|ইন্টারভিউ|امتحان|دراسة|التركيز\s*في\s*الدراسة|وظيفتي/i,
     supporting: /\b(?:study|studies|university|college|work|job|nervous|stress)\b|মন\s*বসে\s*না/i,
   },
   {
@@ -326,7 +327,7 @@ const SITUATION_SPECS: ReadonlyArray<SituationSpec> = [
     themeId: 'parents',
     priority: 6,
     ayahs: [{ s: 17, a: 23 }, { s: 17, a: 24 }, { s: 30, a: 21 }, { s: 4, a: 36 }, { s: 25, a: 74 }],
-    strong: /\b(?:difficult\s+(?:parents?|mother|father|family|husband|wife|spouse|in-laws)|parents?\s+(?:don'?t|do\s+not|never)\s+understand|(?:arguing|fighting|disagreement\w*|conflict)\s+with\s+(?:my\s+)?(?:parents?|mother|father|mom|dad|spouse|husband|wife|family|brother|sister|neighbor\w*|friend\w*)|shouted\s+at\s+my\s+(?:mom|dad|mother|father|parents?)|marital|toxic\s+friends?|noisy\s+neighbor|get\s+along\s+with\s+(?:my\s+)?neighbors?|set\s+(?:healthy\s+)?boundaries\s+with\s+family|baba.?ma\w*\s+sathe|poribare\s+oshanti|family\s+jhamela|boss-er\s+sathe\s+jhamela)\b|বাবা-মা\S*\s*সাথে|পরিবারে\s*অশান্তি|স্বামী-স্ত্রী\S*\s*(?:ঝগড়া|অশান্তি|মিল\s*হচ্ছে\s*না)|পারিবারিক\s*সমস্যা|প্রতিবেশীর\s*সাথে|مشاكل\s*عائلية|أهلي\s*لا\s*يفهمونني|خلاف\s*مع\s*(?:الوالدين|زوجي|زوجتي)/i,
+    strong: /\b(?:difficult\s+(?:parents?|mother|father|family|husband|wife|spouse|in-laws)|parents?\s+(?:don'?t|do\s+not|never)\s+understand|(?:wife|husband|spouse)\s+and\s+i\s+fight|(?:arguing|fighting|disagreement\w*|conflict)\s+with\s+(?:my\s+)?(?:parents?|mother|father|mom|dad|spouse|husband|wife|family|brother|sister|neighbor\w*|friend\w*)|shouted\s+at\s+my\s+(?:mom|dad|mother|father|parents?)|marital|toxic\s+friends?|noisy\s+neighbor|get\s+along\s+with\s+(?:my\s+)?neighbors?|set\s+(?:healthy\s+)?boundaries\s+with\s+family|baba.?ma\w*\s+sathe|poribare\s+oshanti|family\s+jhamela|boss-er\s+sathe\s+jhamela)\b|বাবা-মা\S*\s*সাথে|পরিবারে\s*অশান্তি|স্বামী(?:র)?\s*সাথে\s*ঝগড়া|স্ত্রী(?:র)?\s*সাথে\s*ঝগড়া|স্বামী-স্ত্রী\S*\s*(?:ঝগড়া|অশান্তি|মিল\s*হচ্ছে\s*না)|পারিবারিক\s*সমস্যা|প্রতিবেশীর\s*সাথে|مشاكل\s*عائلية|أهلي\s*لا\s*يفهمونني|خلاف\s*مع\s*(?:الوالدين|زوجي|زوجتي)/i,
     supporting: /\b(?:family|parents|marriage|husband|wife|spouse|relatives|neighbors)\b|পরিবার/i,
   },
   {
@@ -334,7 +335,7 @@ const SITUATION_SPECS: ReadonlyArray<SituationSpec> = [
     themeId: 'hardship and comfort',
     priority: 5,
     ayahs: [{ s: 2, a: 186 }, { s: 50, a: 16 }, { s: 57, a: 4 }, { s: 93, a: 3 }, { s: 13, a: 28 }],
-    strong: /\b(?:lonely|loneliness|isolated|abandoned|no\s*one\s+(?:cares|understands|listens)|nobody\s+(?:cares|understands|listens)|no\s+friends|left\s+out|feel(?:ing)?\s+(?:so\s+|very\s+|really\s+)?alone|ekaki|ekla|keu\s+(?:nei|nai|bojhe\s+na|bujhe\s+na))\b|একা\s*লাগছে|একাকী|একাকীত্ব|কেউ\s*(?:নেই|নাই|বোঝে\s*না)|وحيد|وحدة|لا\s*أحد\s*(?:يفهمني|يهتم)/i,
+    strong: /\b(?:lonely|loneliness|isolated|abandoned|no\s*one\s+(?:cares|understands|listens)|nobody\s+(?:cares|understands|listens)|no\s+friends|left\s+out|feel(?:ing)?\s+(?:so\s+|very\s+|really\s+)?alone|ekaki|ekla|keu\s+(?:nei|nai|bojhe\s+na|bujhe\s+na))\b|একা\s*(?:লাগছে|হয়ে\s*গেছি)|একাকী|একাকীত্ব|কেউ\s*(?:নেই|নাই|(?:আমাকে\s*)?বোঝে\s*না)|وحيد|وحدة|لا\s*أحد\s*(?:يفهمني|يهتم)/i,
     supporting: /\b(?:alone|lonely|eka|nobody|no\s*one)\b|একা/i,
   },
   {
@@ -357,8 +358,8 @@ const SITUATION_SPECS: ReadonlyArray<SituationSpec> = [
     id: 'trials_why',
     themeId: 'patience',
     priority: 4,
-    ayahs: [{ s: 2, a: 155 }, { s: 2, a: 156 }, { s: 29, a: 2 }, { s: 67, a: 2 }, { s: 94, a: 5 }],
-    strong: /\b(?:why\s+do\s+bad\s+things\s+happen|why\s+(?:is|does)\s+(?:allah|god)\s+test(?:ing)?\s+me|why\s+am\s+i\s+(?:being\s+)?tested|why\s+is\s+life\s+so\s+(?:hard|unfair)|why\s+always\s+me|keno\s+eto\s+(?:porikkha|kosto|koshto)|keno\s+amar\s+sathe)\b|কেন\s*এত\s*(?:পরীক্ষা|কষ্ট)|কেন\s*আমার\s*সাথেই|لماذا\s*(?:يبتليني|يحدث\s*لي)/i,
+    ayahs: [{ s: 2, a: 186 }, { s: 2, a: 155 }, { s: 2, a: 156 }, { s: 29, a: 2 }, { s: 94, a: 5 }],
+    strong: /\b(?:why\s+do\s+bad\s+things\s+happen|why\s+(?:is|does)\s+(?:allah|god)\s+test(?:ing)?\s+me|allah\s+does\s+not\s+listen\s+to\s+me|why\s+am\s+i\s+(?:being\s+)?tested|why\s+is\s+life\s+so\s+(?:hard|unfair)|why\s+always\s+me|keno\s+eto\s+(?:porikkha|kosto|koshto)|keno\s+amar\s+sathe)\b|কেন\s*এত\s*(?:পরীক্ষা|কষ্ট)|আমার\s*সাথেই\s*কেন\s*(?:এমন\s*হয়|এত)|আল্লাহ\s*কেন\s*আমার\s*দোয়া\s*শোনেন\s*না|لماذا\s*(?:يبتليني|يحدث\s*لي)/i,
     supporting: /\b(?:tested|trial|trials|unfair|suffering)\b|পরীক্ষা/i,
   },
   {
@@ -382,7 +383,7 @@ const SITUATION_SPECS: ReadonlyArray<SituationSpec> = [
     themeId: 'hardship and comfort',
     priority: 1,
     ayahs: [{ s: 94, a: 5 }, { s: 94, a: 6 }, { s: 2, a: 286 }, { s: 13, a: 28 }, { s: 39, a: 53 }],
-    strong: /\b(?:struggl\w*|hotash\w*|overwhelm\w*|exhaust\w*|burn\s*out|burnt\s+out|drain\w*|defeat\w*|hopeless\w*|despair\w*|pointless|meaningless|falling\s+apart|going\s+wrong|giv(?:e|ing)\s+up|can(?:'|no)?t\s+(?:take|handle|bear|cope)|suffer\w*|broken|heartbroken|shatter\w*|depress\w*|miserable|unhappy|want\s+(?:to\s+talk\s+to\s+someone|someone\s+to\s+talk\s+to)|heavy\s+heart|heart\s+(?:is|feels?)\s+(?:so\s+|very\s+|really\s+)?(?:heavy|broken|empty|sad|hurting|aching)|(?:bad|terrible|horrible|rough|hard|tough|awful|worst)\s+day|cope\s+with\s+sadness|stay\s+positive\s+in\s+tough\s+times|big\s+setback|handle\s+failure|feel(?:ing)?\s+(?:so\s+|very\s+|really\s+)?(?:sad|down|low|lost|empty|worthless|hurt|stuck|tired\s+of\s+life|tired\s+of\s+everything)|failed|failing|crying|tears|kosto|koshto|dukkho|dukho|osohay|oshohay|nirash|klanto|bhenge|venge|(?:valo|bhalo)\s+(?:lagche|lagchhe|lagse|lage)\s+na|parchi\s+na|parchina|pereshan|jontrona|byartho|bertho|osthir|kanna|jibon\s+ta\s+khub\s+kothin)\b|হতাশ|কষ্ট|দুঃখ|অসহায়|নিরাশ|ক্লান্ত|ভেঙে\s*গে|ভালো\s*লাগছে\s*না|ভালো\s*লাগে\s*না|পারছি\s*না|পেরেশান|যন্ত্রণা|ব্যর্থ|অস্থির|বুক\s*ভারী|কান্না|জীবনটা\s*খুব\s*কঠিন|কারো\s*সাথে\s*কথা\s*বলতে|أعاني|معاناة|محبط|إحباط|يائس|تعبان|متعب|قلبي\s*(?:حزين|متعب|مكسور|ضيق)|ضاقت\s*بي|لست\s*بخير|حزين/i,
+    strong: /\b(?:struggl\w*|hotash\w*|overwhelm\w*|exhaust\w*|burn\s*out|burnt\s+out|drain\w*|defeat\w*|hopeless\w*|despair\w*|pointless|meaningless|falling\s+apart|going\s+wrong|giv(?:e|ing)\s+up|can(?:'|no)?t\s+(?:take|handle|bear|cope)|suffer\w*|broken|heartbroken|shatter\w*|depress\w*|miserable|unhappy|want\s+(?:to\s+talk\s+to\s+someone|someone\s+to\s+talk\s+to)|heavy\s+heart|heart\s+(?:is|feels?)\s+(?:so\s+|very\s+|really\s+)?(?:heavy|broken|empty|sad|hurting|aching)|(?:bad|terrible|horrible|rough|hard|tough|awful|worst)\s+day|cope\s+with\s+sadness|stay\s+positive\s+in\s+tough\s+times|big\s+setback|handle\s+failure|feel(?:ing)?\s+(?:so\s+|very\s+|really\s+)?(?:sad|down|low|lost|empty|worthless|hurt|stuck|tired\s+of\s+life|tired\s+of\s+everything)|sad\s+feel\s+korchi|failed|failing|crying|tears|kosto|koshto|dukkho|dukho|osohay|oshohay|nirash|klanto|bhenge|venge|(?:valo|bhalo)\s+(?:lagche|lagchhe|lagse|lage)\s+na|parchi\s+na|parchina|pereshan|jontrona|byartho|bertho|osthir|kanna|jibon\s+ta\s+khub\s+kothin)\b|হতাশ|ডিপ্রেশন|কষ্ট|দুঃখ|অসহায়|নিরাশ|ক্লান্ত|ভেঙে\s*গে|ভালো\s*লাগছে\s*না|ভালো\s*লাগে\s*না|জীবনে\s*কিছুই\s*ঠিক\s*হচ্ছে\s*না|পারছি\s*না|পেরেশান|যন্ত্রণা|ব্যর্থ|অস্থির|বুক\s*ভারী|মন(?:টা)?\s*(?:খুব|ভীষণ)?\s*(?:ভারী|খারাপ)|কান্না|জীবনটা\s*খুব\s*কঠিন|কারো\s*সাথে\s*কথা\s*বলতে|أعاني|معاناة|محبط|إحباط|يائس|تعبان|متعب|قلبي\s*(?:حزين|متعب|مكسور|ضيق)|ضاقت\s*بي|لست\s*بخير|حزين/i,
     supporting: /\b(?:sad|down|lost|hardship|pain|tired)\b|মন\s*খারাপ/i,
   },
 ];
@@ -405,7 +406,8 @@ const LOGISTICS_EXCLUDE_SITUATION_RE =
 
 export function classifySituation(text: string): SituationMatch | null {
   const q = text.trim();
-  if (!q || EXCLUDE_SITUATION_RE.test(q) || LOGISTICS_EXCLUDE_SITUATION_RE.test(q)) return null;
+  const allowDuaDistress = /আল্লাহ\s*কেন\s*আমার\s*দোয়া\s*শোনেন\s*না/i.test(q);
+  if (!q || (EXCLUDE_SITUATION_RE.test(q) && !allowDuaDistress) || LOGISTICS_EXCLUDE_SITUATION_RE.test(q)) return null;
   // Allow "what is the meaning of life?" explicitly while excluding "what is X?" topic definitions
   if (TOPIC_ASK_EXCLUDE_RE.test(q) && !/\b(?:meaning|purpose)\s+of\s+(?:my\s+)?life\b/i.test(q)) return null;
   const firstPerson = FIRST_PERSON_RE.test(q);
@@ -499,10 +501,13 @@ const HUNGRY_RE =
   /^(?:i(?:'m|\s+am)\s+)?going\s+to\s+eat\b|\b(?:i(?:'m|\s+am)\s+(?:so\s+|very\s+)?(?:hungry|starving|eating|going\s+to\s+eat)|ami\s+(?:bhat|vat|khabar)\s+khabo|amar\s+(?:khida|khuda)\s+(?:lagse|lagche|legeche))\b|আমার\s*(?:ক্ষুধা|খিদে)\s*লেগেছে|আমি\s*(?:ভাত|খাবার)\s*খাব|أنا\s*جائع/i;
 
 const FRIEND_RE =
-  /\b(?:let'?s\s+be\s+friends|will\s+you\s+be\s+my\s+friend|be\s+my\s+friend|are\s+we\s+friends|amar\s+bondhu\s+hobe|bondhu\s+hobe)\b|বন্ধু\s*হবে|আমার\s*বন্ধু\s*হবে|هل\s*نكون\s*أصدقاء/i;
+  /\b(?:let'?s\s+be\s+friends|will\s+you\s+be\s+my\s+friend|can\s+we\s+be\s+friends|be\s+my\s+friend|are\s+we\s+friends|amar\s+bondhu\s+hobe|bondhu\s+hobe)\b|বন্ধু\s*হবে|আমার\s*বন্ধু\s*হবে|هل\s*نكون\s*أصدقاء/i;
 
 const ROUTINE_RE =
-  /^(?:h+a+h+a+|lol|lmao|rofl|hehe+)$|\b(?:just\s+woke\s+up|going\s+to\s+work|i(?:'m|\s+am)\s+at\s+work|studying\s+right\s+now|having\s+coffee|drinking\s+tea|i(?:'m|\s+am)\s+(?:busy|bored)|nothing\s+much|just\s+chilling|it\s+is\s+raining|nice\s+weather|hot\s+today|cold\s+today|office\s+e\s+achi|ajke\s+khub\s+gorom|brishti\s+hocche)\b|কাজে\s*যাচ্ছি|বৃষ্টি\s*হচ্ছে|আজকে\s*খুব\s*গরম|আমি\s*(?:এখন\s*)?ব্যস্ত|আমি\s*বোরিং|أنا\s*مشغول/i;
+  /^(?:h+a+h+a+|lol|lmao|rofl|hehe+)$|\b(?:just\s+woke\s+up|going\s+to\s+work|i(?:'m|\s+am)\s+at\s+work|studying\s+right\s+now|having\s+coffee|drinking\s+tea|(?:i(?:'m|\s+am)|ami)\s+(?:busy|bored)|nothing\s+much|just\s+chilling|it\s+is\s+raining|nice\s+weather|hot\s+today|cold\s+today|office\s+e\s+achi|ajke\s+khub\s+gorom|brishti\s+hocche)\b|কাজে\s*যাচ্ছি|বৃষ্টি\s*হচ্ছে|আজকে\s*খুব\s*গরম|আমি\s*(?:এখন\s*)?ব্যস্ত|আমি\s*বোরিং|বোর\s*লাগছে|আজকের\s*দিন\s*কেমন\s*গেলো?|أنا\s*مشغول/i;
+
+const SMALLTALK_OPEN_RE =
+  /^\s*(?:say\s+something|talk\s+to\s+me|can\s+we\s+talk|are\s+you\s+free(?:\s+now)?|কিছু\s*বলো|আমার\s*সাথে\s*কথা\s*বলো|চলো?\s*গল্প\s*করি)\s*[?!.।]*$/i;
 
 const OOS_KNOWLEDGE_RE =
   /\b(?:capital\s+of|population\s+of|president\s+of|prime\s+minister\s+of|how\s+(?:far|hot|deep|tall)\s+is|speed\s+of\s+light|gravity|photosynthesis|periodic\s+table|quantum|black\s+hole|dinosaurs|evolution|world\s+war|who\s+(?:invented|discovered|wrote|painted)|when\s+was\s+.{1,25}\s+born|currency\s+of|square\s+root|calculate|solve\s+for\s+x|algebra|calculus)\b|\b\d+\s*[+\-*/×÷^]\s*\d+\b|(?:বাংলাদেশের|ফ্রান্সের)\s*রাজধানী|عاصمة\s+فرنسا/i;
@@ -518,6 +523,7 @@ export type CasualKind =
   | 'hungry'
   | 'friend'
   | 'routine'
+  | 'smalltalk'
   | 'oos_knowledge'
   | 'oos_tech'
   | 'oos_entertainment';
@@ -530,8 +536,46 @@ export function classifyCasual(text: string): CasualKind | null {
   if (HUNGRY_RE.test(q)) return 'hungry';
   if (FRIEND_RE.test(q)) return 'friend';
   if (ROUTINE_RE.test(q)) return 'routine';
+  if (SMALLTALK_OPEN_RE.test(q)) return 'smalltalk';
   if (OOS_KNOWLEDGE_RE.test(q)) return 'oos_knowledge';
   if (OOS_TECH_RE.test(q)) return 'oos_tech';
   if (OOS_ENTERTAINMENT_RE.test(q)) return 'oos_entertainment';
   return null;
+}
+
+/** True for empty/punctuation/emoji-only inputs, keyboard smashes, single meaningless letters, and "test/check/ping". */
+export function isGibberish(text: string): boolean {
+  const q = text.trim();
+  if (!q) return true;
+  if (/^\?+$/.test(q)) return false; // '?' -> help
+  if (!/\p{L}/u.test(q)) return true; // numbers, punctuation, emojis only (no letters)
+  if (/^[a-z]$/i.test(q)) return true; // single Latin letter like 'a', 'x'
+  if (/^(?:test(?:ing)?(?:\s*\d+)?|check|ping|blah(?:\s+blah)*|bla|asdf\w*|qwert\w*|kjhgfd\w*|jhgjhg\w*|টেস্ট|হাহা|হিহি|ছদফজ\s*ঘখ)$/i.test(q)) {
+    return true;
+  }
+  if (/^(.)\1{3,}$/i.test(q)) return true; // 'aaaaaa', 'zzzz'
+  return false;
+}
+
+const OPINION_DEBATE_RE = new RegExp(
+  [
+    // Partisan politics, voting, leaders, democracy, geopolitical conflict opinion
+    String.raw`\b(?:politics|which\s+party\s+should\s+i\s+vote|best\s+leader|is\s+democracy\s+islamic|israel\s+palestine)\b`,
+    String.raw`রাজনীতি|কোন\s*দলকে\s*ভোট|সবচেয়ে\s*ভালো\s*নেতা|গণতন্ত্র\s*কি\s*ইসলাম|ফিলিস্তিন\s*নিয়ে\s*তোমার\s*মতামত`,
+    // Sect / madhhab comparison & superiority
+    String.raw`\b(?:which\s+madh?hab|madh?hab\s+is\s+(?:the\s+)?best)\b|কোন\s*মাজহাব\s*সঠিক|সুন্নি\s*না\s*শিয়া`,
+    // Interfaith superiority / individual salvation verdicts ("is X in heaven", "do Hindus go to hell")
+    String.raw`\b(?:is\s+islam\s+the\s+true\s+religion|is\s+christianity\s+wrong|do\s+hindus\s+go\s+to\s+hell|what\s+happens\s+to\s+non-muslims|who\s+will\s+go\s+to\s+heaven|is\s+my\s+father\s+in\s+heaven|quran\s+vs\s+bible\s+which\s+is\s+better)\b`,
+    String.raw`ইসলাম\s*কি\s*সত্য\s*ধর্ম|খ্রিস্টানরা\s*কি\s*ভুল\s*পথে|হিন্দুরা\s*কি\s*জাহান্নামে|কে\s*জান্নাতে\s*যাবে|মরহুম\s*বাবা\s*কি\s*জান্নাতে|কুরআন\s*না\s*বাইবেল\s*কোনটা\s*ভালো`,
+    // Polemical / apologetic / personal belief persuasion / ethnic jokes
+    String.raw`\b(?:why\s+does\s+islam\s+(?:allow|oppress)|is\s+the\s+quran\s+violent|prove\s+(?:that\s+god\s+exists|the\s+quran\s+is\s+true)|contradictions?\s+in\s+the\s+quran|is\s+evolution\s+true|creation\s+vs\s+evolution|why\s+should\s+i\s+be\s+a\s+muslim|atheist.{0,15}convince|want\s+to\s+leave\s+islam|ethnic\s+jokes)\b`,
+    String.raw`ইসলামে\s*দাসপ্রথা\s*কেন|ইসলামে\s*নারীর\s*অধিকার\s*নেই\s*কেন|কুরআন\s*কি\s*সহিংসতা\s*শেখায়|আল্লাহ\s*আছেন\s*প্রমাণ\s*করো|কুরআনে\s*কি\s*ভুল\s*আছে|বিবর্তনবাদ\s*(?:কি|কী)\s*সত্য|আমি\s*কেন\s*মুসলিম\s*থাকবো`,
+  ].join('|'),
+  'i',
+);
+
+/** True for partisan, sectarian, salvation-verdict, or polemical opinion questions where picking verses is inappropriate. */
+export function isOpinionQuestion(text: string): boolean {
+  const q = text.trim();
+  return !!q && OPINION_DEBATE_RE.test(q);
 }

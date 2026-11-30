@@ -456,10 +456,22 @@ export const MSG = {
     'I prefer to keep our conversation respectful and dignified, so I will step past that wording. Whenever you would like to ask politely about the Quran or seek a verse of guidance, I am glad to help.',
     'আমি কথাবার্তায় শালীনতা ও ভদ্রতা বজায় রাখতে চাই, তাই এ ধরনের কথা এড়িয়ে যাচ্ছি। আপনি ভদ্রভাবে কুরআন সম্পর্কে কোনো প্রশ্ন করলে বা কোনো আয়াত জানতে চাইলে আমি আনন্দের সাথে সাহায্য করব।',
     'أفضّل أن تبقى محادثتنا محترمة ولائقة، لذا سأتجاوز هذه الألفاظ. متى أردت أن تسأل بأدب عن القرآن أو تبحث عن آية، يسعدني مساعدتك.'),
-  botRedirect: t(
-    'I am here to help you with questions about the Quran. Whenever you would like to read an ayah, explore a topic, or ask about a surah, please feel free to ask!',
-    'আমি কুরআন সম্পর্কিত প্রশ্নে আপনাকে সাহায্য করতে এখানে আছি। কুরআনের কোনো আয়াত, সূরা বা বিষয় নিয়ে জানতে চাইলে নির্দ্বিধায় জিজ্ঞেস করুন!',
-    'أنا هنا لمساعدتك في أسئلتك حول القرآن الكريم. متى أردت السؤال عن آية أو سورة أو موضوع في القرآن، تفضّل بالسؤال!'),
+    botRedirect: t(
+      'I understand you may be frustrated. I am only a small assistant here to help with the Quran, and I will keep answering calmly. If you tell me what you were looking for in the Quran, I will try to show it. Type "help" to see what I can do.',
+      'আপনি বিরক্ত হয়ে থাকতে পারেন, বুঝতে পারছি। আমি একটি ছোট কুরআন সহকারী মাত্র, শান্তভাবেই উত্তর দিয়ে যাব। কুরআনে কী খুঁজছিলেন বললে দেখানোর চেষ্টা করব। কী পারি দেখতে "সাহায্য" লিখুন।',
+      'أفهم أنك قد تكون منزعجًا. أنا مجرد مساعد صغير للقرآن، وسأواصل الرد بهدوء. أخبرني عمّا تبحث عنه في القرآن وسأحاول عرضه لك. اكتب "مساعدة" لترى ما أستطيعه.'),
+  smalltalk: t(
+    'Alhamdulillah, I am working fine, thank you for asking. I cannot chat about everything, but I can show you ayahs, surahs and numbers from the Quran. Type "help" to see what to ask.',
+    'আলহামদুলিল্লাহ, আমি ঠিক আছি, জিজ্ঞেস করার জন্য ধন্যবাদ। সব বিষয়ে গল্প করতে পারি না, তবে কুরআনের আয়াত, সূরা ও সংখ্যা দেখাতে পারি। কী জিজ্ঞেস করবেন দেখতে "সাহায্য" লিখুন।',
+    'الحمد لله، أنا أعمل بخير، شكرًا لسؤالك. لا أستطيع الدردشة في كل موضوع، لكنني أعرض لك آيات وسورًا وإحصاءات من القرآن. اكتب "مساعدة" لترى ما يمكنك سؤاله.'),
+  identity: t(
+    'I am a small Quran assistant from Amal. I have no third-party AI: I search the Quran text myself and show real ayahs with a translation, and I count things. I do not explain ayahs myself, give rulings, or answer questions outside the Quran.',
+    'আমি Amal-এর একটি ছোট কুরআন সহকারী। আমার পেছনে কোনো থার্ড-পার্টি AI নেই: আমি নিজে কুরআনের পাঠে খুঁজে আসল আয়াত অনুবাদসহ দেখাই এবং সংখ্যা গুনি। আমি নিজে আয়াতের ব্যাখ্যা করি না, ফতোয়া দিই না, আর কুরআনের বাইরের প্রশ্নের উত্তর দিই না।',
+    'أنا مساعد صغير للقرآن من Amal، ولا أستخدم أي ذكاء اصطناعي خارجي: أبحث بنفسي في نص القرآن وأعرض الآيات الحقيقية مع الترجمة وأحصي المعلومات النصية. لا أفسّر الآيات بنفسي ولا أُفتي ولا أجيب عن أسئلة خارج القرآن.'),
+  opinionBoundary: t(
+    'With respect, I am only a Quran assistant: I do not give personal opinions, and I do not take sides on politics, sects, individuals, or religious debates. These topics need full context and scholarship, so I will not select ayahs for them one by one. Please ask a qualified scholar.',
+    'বিনয়ের সাথে জানাই, আমি শুধু একটি কুরআন সহকারী—আমি নিজের মতামত দিই না, এবং রাজনীতি, দল, মাজহাব, ব্যক্তি বা ধর্মীয় বিতর্কে কোনো পক্ষ নিই না। এ ধরনের বিষয়ে পূর্ণ প্রসঙ্গ ও গভীর জ্ঞান দরকার, তাই আমি আয়াত বেছে বেছে দেখাব না। অনুগ্রহ করে একজন যোগ্য আলেমকে জিজ্ঞেস করুন।',
+    'بكل احترام، أنا فقط مساعد للقرآن: لا أقدّم آراء شخصية ولا أنحاز في السياسة أو المذاهب أو الأشخاص أو السجالات الدينية. هذه الموضوعات تحتاج إلى سياق وعلم، ولن أنتقي لها آيات منفردة. يرجى سؤال عالم مؤهل.'),
   casualSleepy: t(
     'May Allah grant you peaceful rest and good health! Whenever you wake refreshed and wish to read from the Quran, I am right here.',
     'আল্লাহ আপনাকে শান্তিপূর্ণ ঘুম ও সুস্থতা দান করুন! বিশ্রামের পর যখনই কুরআন থেকে কিছু পড়তে চাইবেন, আমি এখানেই আছি।',
@@ -659,6 +671,10 @@ export const MSG = {
       'I am only a Quran assistant, so I cannot plan travel itineraries, flights, or visa logistics. Safe travels, InshaAllah—and if you would like the Quranic supplication for travel, ask me for "dua for travel"!',
       'আমি শুধু একটি কুরআন সহকারী—তাই ভ্রমণ পরিকল্পনা, ফ্লাইট বা ভিসার তথ্য দিতে পারি না। আপনার সফর নিরাপদ হোক, ইনশাআল্লাহ—চাইলে "সফরের দোয়া" লিখে কুরআনের দোয়াটি দেখতে পারেন!',
       'أنا فقط مساعد للقرآن، فلا أخطط لرحلات السفر أو التأشيرات. رافقتك السلامة إن شاء الله، ويمكنك طلب «دعاء السفر» من القرآن الكريم!'),
+    creative_writing: t(
+      'I am only a Quran assistant, so I cannot do that. I do not write jokes, poems, songs, essays, speeches, or stories, roleplay characters, or compose invented duas, and I will never write, complete, or invent an ayah: the Quran is only what is in the Quran. I can show you real ayahs on a topic instead.',
+      'আমি শুধু একটি কুরআন সহকারী—তাই এটা করতে পারি না। আমি জোক, কবিতা, গান, রচনা, বক্তৃতা, গল্প বা রোলপ্লে লিখি না, আর কোনো আয়াত লিখব না, পূরণ করব না বা বানাব না: কুরআন শুধু তা-ই যা কুরআনে আছে। তার বদলে কোনো বিষয়ে আসল আয়াত দেখাতে পারি।',
+      'أنا فقط مساعد للقرآن، لذا لا أستطيع ذلك. لا أكتب النكات أو الأشعار أو القصص أو الخطب أو تقمّص الشخصيات، ولن أكتب أو أكمل أو أختلق آية أبدًا: فالقرآن هو ما ورد في المصحف فقط. يمكنني أن أعرض عليك آيات حقيقية عن موضوع ما.'),
     general_knowledge: t(
       'I am only a Quran assistant, so I do not answer general-knowledge trivia, secular science, or math questions outside the Quran—I want to stay accurate and never guess. Ask me about any surah, ayah, prophet, or topic in the Quran!',
       'আমি শুধু একটি কুরআন সহকারী—তাই কুরআনের বাইরের সাধারণ জ্ঞান, বিজ্ঞান বা গণিতের প্রশ্নের উত্তর অনুমান করে দিই না। কুরআনের যেকোনো সূরা, আয়াত, নবী বা বিষয় সম্পর্কে জিজ্ঞেস করুন!',

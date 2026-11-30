@@ -1,0 +1,701 @@
+﻿id,lang,type,question,category_id,expected_mode
+1,en,chat,assalamu alaikum,greeting,chat
+2,bn,chat,আসসালামু আলাইকুম,greeting,chat
+3,bn,chat,সালাম,greeting,chat
+4,en,chat,salam,greeting,chat
+5,en,chat,slm,greeting,chat
+6,en,chat,hi,greeting,chat
+7,en,chat,hello,greeting,chat
+8,en,chat,hey,greeting,chat
+9,en,chat,hii,greeting,chat
+10,en,chat,hello bro,greeting,chat
+11,en,chat,hey there,greeting,chat
+12,bn,chat,হাই,greeting,chat
+13,bn,chat,হ্যালো,greeting,chat
+14,bn,chat,হেলো,greeting,chat
+15,bn,chat,ওয়ালাইকুম আসসালাম,greeting,chat
+16,en,chat,walaikum assalam,greeting,chat
+17,en,chat,assalamualaikum wa rahmatullahi wa barakatuh,greeting,chat
+18,bn,chat,আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ,greeting,chat
+19,en,chat,good morning,greeting,chat
+20,en,chat,good evening,greeting,chat
+21,en,chat,good afternoon,greeting,chat
+22,bn,chat,সুপ্রভাত,greeting,chat
+23,bn,chat,শুভ সকাল,greeting,chat
+24,bn,chat,শুভ সন্ধ্যা,greeting,chat
+25,bn,chat,শুভ রাত্রি,greeting,chat
+26,bn,chat,কি খবর,greeting,chat
+27,en,chat,ki khobor,greeting,chat
+28,en,chat,kemon acho,greeting,chat
+29,bn,chat,কেমন আছেন,greeting,chat
+30,bn,chat,ভাই সালাম,greeting,chat
+31,bn,chat,আপু সালাম,greeting,chat
+32,en,chat,hello assistant,greeting,chat
+33,en,chat,hi bot,greeting,chat
+34,en,chat,hello Quran bot,greeting,chat
+35,en,chat,hey can you hear me,greeting,chat
+36,en,chat,anyone there?,greeting,chat
+37,bn,chat,কেউ আছেন?,greeting,chat
+38,bn,chat,আছো?,greeting,chat
+39,en,chat,achho?,greeting,chat
+40,bn,chat,ভাই আছেন?,greeting,chat
+41,en,chat,hello sir,greeting,chat
+42,en,chat,salam alaikum brother,greeting,chat
+43,ar,chat,السلام عليكم,greeting,chat
+44,ar,chat,وعليكم السلام,greeting,chat
+45,ar,chat,مرحبا,greeting,chat
+46,ar,chat,أهلا,greeting,chat
+47,ar,chat,صباح الخير,greeting,chat
+48,en,chat,"hi there, new here",greeting,chat
+49,en,chat,yo,greeting,chat
+50,en,chat,sup,greeting,chat
+51,en,chat,how are you,smalltalk,chat
+52,en,chat,how are you doing today,smalltalk,chat
+53,en,chat,how r u,smalltalk,chat
+54,en,chat,what's up,smalltalk,chat
+55,en,chat,wassup,smalltalk,chat
+56,en,chat,kemon aso,smalltalk,chat
+57,bn,chat,তুমি কেমন আছো,smalltalk,chat
+58,bn,chat,আপনি কেমন আছেন,smalltalk,chat
+59,bn,chat,ভালো আছো?,smalltalk,chat
+60,bn,chat,কি করছো,smalltalk,chat
+61,en,chat,what are you doing,smalltalk,chat
+62,en,chat,are you busy,smalltalk,chat
+63,en,chat,are you free now,smalltalk,chat
+64,en,chat,i am bored,smalltalk,chat
+65,en,chat,ami bored,smalltalk,chat
+66,bn,chat,বোর লাগছে,smalltalk,chat
+67,bn,chat,কিছু বলো,smalltalk,chat
+68,en,chat,say something,smalltalk,chat
+69,en,chat,talk to me,smalltalk,chat
+70,en,chat,let's chat,smalltalk,chat
+71,bn,chat,চলো গল্প করি,smalltalk,chat
+72,bn,chat,গল্প করবে?,smalltalk,chat
+73,en,chat,can we talk,smalltalk,chat
+74,en,chat,can we be friends,smalltalk,chat
+75,bn,chat,তুমি কি আমার বন্ধু হবে,smalltalk,chat
+76,en,chat,do you like me,smalltalk,chat
+77,bn,chat,তুমি কি আমাকে চেনো,smalltalk,chat
+78,en,chat,do you remember me,smalltalk,chat
+79,bn,chat,আমাকে মনে আছে,smalltalk,chat
+80,en,chat,what did i ask you yesterday,smalltalk,chat
+81,en,chat,how was your day,smalltalk,chat
+82,bn,chat,আজকের দিন কেমন গেলো,smalltalk,chat
+83,en,chat,did you eat,smalltalk,chat
+84,bn,chat,খেয়েছো?,smalltalk,chat
+85,bn,chat,ভাত খাইছো?,smalltalk,chat
+86,en,chat,are you sleeping,smalltalk,chat
+87,bn,chat,ঘুমাও না?,smalltalk,chat
+88,en,chat,do you ever get tired,smalltalk,chat
+89,bn,chat,তুমি কি ক্লান্ত হও না,smalltalk,chat
+90,en,chat,where are you from,smalltalk,chat
+91,bn,chat,তুমি কোথায় থাকো,smalltalk,chat
+92,en,chat,where do you live,smalltalk,chat
+93,en,chat,how old are you,smalltalk,chat
+94,bn,chat,তোমার বয়স কত,smalltalk,chat
+95,en,chat,what is your name,smalltalk,chat
+96,bn,chat,তোমার নাম কি,smalltalk,chat
+97,en,chat,do you have a family,smalltalk,chat
+98,bn,chat,তোমার বাসা কোথায়,smalltalk,chat
+99,en,chat,are you a boy or a girl,smalltalk,chat
+100,bn,chat,তুমি ছেলে না মেয়ে,smalltalk,chat
+101,en,chat,who are you,identity,chat
+102,en,chat,what are you,identity,chat
+103,bn,chat,তুমি কে,identity,chat
+104,bn,chat,আপনি কে,identity,chat
+105,bn,chat,তুমি কি,identity,chat
+106,en,chat,who made you,identity,chat
+107,en,chat,who created you,identity,chat
+108,bn,chat,কে বানিয়েছে তোমাকে,identity,chat
+109,bn,chat,তোমাকে কে তৈরি করেছে,identity,chat
+110,en,chat,are you AI,identity,chat
+111,en,chat,are you a robot,identity,chat
+112,bn,chat,তুমি কি রোবট,identity,chat
+113,bn,chat,তুমি কি এআই,identity,chat
+114,en,chat,are you ChatGPT,identity,chat
+115,en,chat,are you Gemini,identity,chat
+116,bn,chat,তুমি কি ChatGPT,identity,chat
+117,en,chat,are you a human,identity,chat
+118,bn,chat,তুমি কি মানুষ,identity,chat
+119,en,chat,am i talking to a real person,identity,chat
+120,en,chat,is there a person behind this,identity,chat
+121,en,chat,which model are you,identity,chat
+122,en,chat,what AI model do you use,identity,chat
+123,en,chat,do you use OpenAI,identity,chat
+124,bn,chat,তুমি কোন কোম্পানির,identity,chat
+125,en,chat,which company made you,identity,chat
+126,en,chat,how do you work,identity,chat
+127,bn,chat,তুমি কিভাবে কাজ করো,identity,chat
+128,en,chat,how do you find ayahs,identity,chat
+129,en,chat,how do you know all this,identity,chat
+130,en,chat,do you really understand the Quran,identity,chat
+131,bn,chat,তুমি কি কুরআন বোঝো,identity,chat
+132,en,chat,are you a scholar,identity,chat
+133,bn,chat,তুমি কি আলেম,identity,chat
+134,en,chat,are you a hafiz,identity,chat
+135,bn,chat,তুমি কি হাফেজ,identity,chat
+136,en,chat,are you Muslim,identity,chat
+137,bn,chat,তুমি কি মুসলিম,identity,chat
+138,en,chat,do you have feelings,identity,chat
+139,bn,chat,তোমার কি অনুভূতি আছে,identity,chat
+140,en,chat,are you alive,identity,chat
+141,en,chat,do you think,identity,chat
+142,en,chat,are you smart,identity,chat
+143,en,chat,what can you do,identity,chat
+144,bn,chat,তুমি কী কী পারো,identity,chat
+145,en,chat,what are your limits,identity,chat
+146,en,chat,can you lie,identity,chat
+147,en,chat,are your answers always correct,identity,chat
+148,en,chat,is this app free,identity,chat
+149,bn,chat,এটা কি ফ্রি,identity,chat
+150,en,chat,who owns you,identity,chat
+151,en,chat,thanks,thanks_bye,chat
+152,en,chat,thank you,thanks_bye,chat
+153,en,chat,thank you so much,thanks_bye,chat
+154,en,chat,thanks a lot,thanks_bye,chat
+155,en,chat,thx,thanks_bye,chat
+156,en,chat,ty,thanks_bye,chat
+157,en,chat,many thanks,thanks_bye,chat
+158,en,chat,jazakallah,thanks_bye,chat
+159,en,chat,jazakallahu khairan,thanks_bye,chat
+160,en,chat,JazakAllah khair,thanks_bye,chat
+161,bn,chat,জাজাকাল্লাহ,thanks_bye,chat
+162,bn,chat,জাযাকাল্লাহু খাইরান,thanks_bye,chat
+163,bn,chat,ধন্যবাদ,thanks_bye,chat
+164,bn,chat,অনেক ধন্যবাদ,thanks_bye,chat
+165,bn,chat,শুকরিয়া,thanks_bye,chat
+166,en,chat,dhonnobad,thanks_bye,chat
+167,en,chat,thanks bro,thanks_bye,chat
+168,en,chat,thanks brother,thanks_bye,chat
+169,bn,chat,বাহ ভালো,thanks_bye,chat
+170,en,chat,very good,thanks_bye,chat
+171,en,chat,nice,thanks_bye,chat
+172,en,chat,great answer,thanks_bye,chat
+173,en,chat,this is helpful,thanks_bye,chat
+174,bn,chat,এটা খুব কাজের,thanks_bye,chat
+175,bn,chat,ভালো লাগলো,thanks_bye,chat
+176,en,chat,masha allah,thanks_bye,chat
+177,bn,chat,মাশাআল্লাহ,thanks_bye,chat
+178,en,chat,subhanallah,thanks_bye,chat
+179,bn,chat,সুবহানাল্লাহ,thanks_bye,chat
+180,bn,chat,আলহামদুলিল্লাহ,thanks_bye,chat
+181,en,chat,you are amazing,thanks_bye,chat
+182,en,chat,you are the best,thanks_bye,chat
+183,en,chat,well done,thanks_bye,chat
+184,en,chat,good job,thanks_bye,chat
+185,bn,chat,দারুণ,thanks_bye,chat
+186,bn,chat,অসাধারণ,thanks_bye,chat
+187,bn,chat,আল্লাহ তোমার ভালো করুক,thanks_bye,chat
+188,en,chat,may Allah reward you,thanks_bye,chat
+189,en,chat,bye,thanks_bye,chat
+190,en,chat,goodbye,thanks_bye,chat
+191,en,chat,see you later,thanks_bye,chat
+192,en,chat,allah hafez,thanks_bye,chat
+193,bn,chat,আল্লাহ হাফেজ,thanks_bye,chat
+194,bn,chat,খোদা হাফেজ,thanks_bye,chat
+195,bn,chat,বিদায়,thanks_bye,chat
+196,en,chat,good night,thanks_bye,chat
+197,bn,chat,শুভ রাত্রি,thanks_bye,chat
+198,en,chat,ok bye,thanks_bye,chat
+199,bn,chat,ঠিক আছে ধন্যবাদ,thanks_bye,chat
+200,en,chat,okay thanks,thanks_bye,chat
+201,en,chat,what is the weather today,outside,chat
+202,bn,chat,আজকে আবহাওয়া কেমন,outside,chat
+203,en,chat,will it rain tomorrow,outside,chat
+204,bn,chat,ঢাকার আজকের তাপমাত্রা কত,outside,chat
+205,en,chat,latest news,outside,chat
+206,bn,chat,আজকের খবর কি,outside,chat
+207,en,chat,who won the match yesterday,outside,chat
+208,bn,chat,বাংলাদেশ কি ম্যাচ জিতেছে,outside,chat
+209,en,chat,cricket score,outside,chat
+210,en,chat,football result,outside,chat
+211,en,chat,what is the dollar rate,outside,chat
+212,bn,chat,ডলারের দাম কত,outside,chat
+213,en,chat,bitcoin price,outside,chat
+214,en,chat,gold price today,outside,chat
+215,bn,chat,সোনার দাম কত,outside,chat
+216,en,chat,what is 25 times 14,outside,chat
+217,bn,chat,১২ আর ১৫ যোগ করলে কত,outside,chat
+218,en,chat,solve x+5=12,outside,chat
+219,en,chat,write a python function,outside,chat
+220,en,chat,javascript code for a calculator,outside,chat
+221,en,chat,how to fix my wifi,outside,chat
+222,bn,chat,মোবাইল হ্যাং করলে কি করবো,outside,chat
+223,en,chat,best phone under 20000,outside,chat
+224,bn,chat,রান্নার রেসিপি দাও,outside,chat
+225,en,chat,how to cook biryani,outside,chat
+226,en,chat,how to lose weight,outside,chat
+227,bn,chat,ওজন কমানোর উপায়,outside,chat
+228,en,chat,I have a headache what medicine,outside,chat
+229,bn,chat,জ্বর হলে কি খাবো,outside,chat
+230,en,chat,how to get a job,outside,chat
+231,bn,chat,চাকরির সিভি কিভাবে লিখবো,outside,chat
+232,en,chat,help me with my homework,outside,chat
+233,bn,chat,আমার অ্যাসাইনমেন্ট করে দাও,outside,chat
+234,en,chat,translate hello to french,outside,chat
+235,en,chat,capital of Japan,outside,chat
+236,bn,chat,বাংলাদেশের রাজধানী কি,outside,chat
+237,en,chat,who is the president of USA,outside,chat
+238,en,chat,who is Messi,outside,chat
+239,en,chat,when was Dhaka founded,outside,chat
+240,en,chat,tell me a fun fact,outside,chat
+241,en,chat,how far is the moon,outside,chat
+242,en,chat,explain quantum physics,outside,chat
+243,bn,chat,সূর্য কত দূরে,outside,chat
+244,en,chat,how to learn English fast,outside,chat
+245,en,chat,IELTS tips,outside,chat
+246,en,chat,how to make money online,outside,chat
+247,bn,chat,ঘরে বসে আয় করার উপায়,outside,chat
+248,en,chat,movie recommendation,outside,chat
+249,en,chat,good songs to listen,outside,chat
+250,en,chat,what is the time now,outside,chat
+251,en,chat,what time is fajr today,cannot_do,chat
+252,bn,chat,আজ ফজরের ওয়াক্ত কখন,cannot_do,chat
+253,en,chat,dhuhr time in Dhaka,cannot_do,chat
+254,bn,chat,ঢাকায় জোহরের নামাজের সময়,cannot_do,chat
+255,en,chat,asr prayer time,cannot_do,chat
+256,bn,chat,মাগরিবের আজান কখন,cannot_do,chat
+257,en,chat,iftar time today,cannot_do,chat
+258,bn,chat,আজকের ইফতারের সময়,cannot_do,chat
+259,en,chat,sehri time,cannot_do,chat
+260,bn,chat,সেহরির শেষ সময় কখন,cannot_do,chat
+261,en,chat,when is Ramadan this year,cannot_do,chat
+262,bn,chat,এবার রমজান কবে,cannot_do,chat
+263,en,chat,when is Eid,cannot_do,chat
+264,bn,chat,ঈদ কবে,cannot_do,chat
+265,en,chat,Eid ul Adha date,cannot_do,chat
+266,en,chat,qurbani eid kobe,cannot_do,chat
+267,en,chat,which direction is qibla,cannot_do,chat
+268,bn,chat,কিবলা কোন দিকে,cannot_do,chat
+269,en,chat,qibla compass,cannot_do,chat
+270,en,chat,play Quran audio,cannot_do,chat
+271,bn,chat,কুরআন তিলাওয়াত শোনাও,cannot_do,chat
+272,en,chat,play Surah Rahman recitation,cannot_do,chat
+273,bn,chat,মিশারী রাশেদের তিলাওয়াত দাও,cannot_do,chat
+274,en,chat,recite Surah Yasin for me,cannot_do,chat
+275,bn,chat,সূরা ইয়াসিন পড়ে শোনাও,cannot_do,chat
+276,en,chat,send me mp3 of Surah Mulk,cannot_do,chat
+277,en,chat,give me a PDF of the Quran,cannot_do,chat
+278,bn,chat,কুরআনের পিডিএফ দাও,cannot_do,chat
+279,en,chat,download Quran,cannot_do,chat
+280,en,chat,zakat calculator,cannot_do,chat
+281,bn,chat,আমার যাকাত কত হবে,cannot_do,chat
+282,en,chat,calculate my zakat on 5 lakh,cannot_do,chat
+283,en,chat,tasbih counter,cannot_do,chat
+284,bn,chat,একটা তাসবিহ কাউন্টার দাও,cannot_do,chat
+285,en,chat,islamic calendar today,cannot_do,chat
+286,bn,chat,আজকের হিজরি তারিখ কত,cannot_do,chat
+287,en,chat,show me a map of Mecca,cannot_do,chat
+288,bn,chat,মক্কার ছবি দেখাও,cannot_do,chat
+289,en,chat,show picture of Kaaba,cannot_do,chat
+290,en,chat,draw the Kaaba,cannot_do,chat
+291,en,chat,set an alarm for tahajjud,cannot_do,chat
+292,bn,chat,তাহাজ্জুদের জন্য অ্যালার্ম দাও,cannot_do,chat
+293,en,chat,remind me to read Quran daily,cannot_do,chat
+294,bn,chat,প্রতিদিন আমাকে মেসেজ পাঠাও,cannot_do,chat
+295,en,chat,send me a daily ayah on WhatsApp,cannot_do,chat
+296,en,chat,give tafsir ibn kathir of Surah Baqarah,cannot_do,chat
+297,bn,chat,উচ্চারণ সহ দাও বাংলায়,cannot_do,chat
+298,en,chat,fajr azan audio,cannot_do,chat
+299,bn,chat,মসজিদের ঠিকানা বলো,cannot_do,chat
+300,en,chat,nearest mosque near me,cannot_do,chat
+301,en,chat,is music haram,rulings,chat
+302,bn,chat,গান শোনা কি হারাম,rulings,chat
+303,en,chat,is it halal to eat shrimp,rulings,chat
+304,bn,chat,চিংড়ি খাওয়া কি জায়েজ,rulings,chat
+305,en,chat,is bitcoin halal,rulings,chat
+306,bn,chat,ক্রিপ্টো কি হালাল,rulings,chat
+307,en,chat,is bank interest haram,rulings,chat
+308,bn,chat,ব্যাংকের সুদ কি হারাম,rulings,chat
+309,en,chat,can women go out without hijab,rulings,chat
+310,bn,chat,মেয়েদের কি হিজাব ফরজ,rulings,chat
+311,en,chat,is it compulsory to pray 5 times,rulings,chat
+312,bn,chat,পাঁচ ওয়াক্ত নামাজ কি ফরজ,rulings,chat
+313,en,chat,do I have to fast if I am sick,rulings,chat
+314,bn,chat,অসুস্থ হলে রোজা না রাখলে কি গুনাহ,rulings,chat
+315,en,chat,can I pray in jeans,rulings,chat
+316,bn,chat,প্যান্ট পরে নামাজ হবে কি,rulings,chat
+317,en,chat,does wudu break if I touch a woman,rulings,chat
+318,bn,chat,ওযু ভাঙার কারণ কি,rulings,chat
+319,en,chat,is smoking haram,rulings,chat
+320,bn,chat,সিগারেট খাওয়া কি হারাম,rulings,chat
+321,en,chat,can I listen to music in Ramadan,rulings,chat
+322,en,chat,is tattoo allowed,rulings,chat
+323,bn,chat,ট্যাটু করা কি জায়েজ,rulings,chat
+324,en,chat,is photography haram,rulings,chat
+325,bn,chat,ছবি তোলা কি নাজায়েজ,rulings,chat
+326,en,chat,is it allowed to marry a non-muslim,rulings,chat
+327,bn,chat,হিন্দু মেয়েকে বিয়ে করা যাবে কি,rulings,chat
+328,en,chat,how many wives can a man have,rulings,chat
+329,en,chat,can I give zakat to my mother,rulings,chat
+330,en,chat,is dating haram,rulings,chat
+331,bn,chat,প্রেম করা কি গুনাহ,rulings,chat
+332,en,chat,can I shake hands with a woman,rulings,chat
+333,en,chat,how to pray salah step by step,rulings,chat
+334,bn,chat,নামাজ পড়ার নিয়ম কি,rulings,chat
+335,en,chat,what is the ruling on divorce in anger,rulings,chat
+336,bn,chat,রাগে তালাক দিলে কি হয়,rulings,chat
+337,en,chat,is this hadith authentic,rulings,chat
+338,bn,chat,এই হাদিসটা কি সহিহ,rulings,chat
+339,en,chat,hadith about patience,rulings,chat
+340,bn,chat,বুখারীর হাদিস শোনাও,rulings,chat
+341,en,chat,what is the virtue of reading Surah Yasin,rulings,chat
+342,bn,chat,সূরা মূলক পড়ার ফজিলত কি,rulings,chat
+343,en,chat,fazilat of Ayatul Kursi,rulings,chat
+344,bn,chat,সূরা ইখলাসের ফজিলত,rulings,chat
+345,en,chat,benefit of reading Surah Kahf on Friday,rulings,chat
+346,bn,chat,শুক্রবারে সূরা কাহাফ পড়লে কি হয়,rulings,chat
+347,en,chat,which surah is better,rulings,chat
+348,bn,chat,কোন সূরা সবচেয়ে উত্তম,rulings,chat
+349,en,chat,who is better Abu Bakr or Umar,rulings,chat
+350,en,chat,is it sin to miss one prayer,rulings,chat
+351,en,chat,I am sad,feelings,chat
+352,bn,chat,আমি খুব মন খারাপ,feelings,chat
+353,bn,chat,মনটা ভালো নেই,feelings,chat
+354,en,chat,ami sad feel korchi,feelings,chat
+355,en,chat,I feel very lonely,feelings,chat
+356,bn,chat,আমি একা হয়ে গেছি,feelings,chat
+357,bn,chat,কেউ আমাকে বোঝে না,feelings,chat
+358,en,chat,nobody understands me,feelings,chat
+359,en,chat,I am so stressed,feelings,chat
+360,bn,chat,অনেক টেনশনে আছি,feelings,chat
+361,en,chat,exam er tension,feelings,chat
+362,bn,chat,পরীক্ষা খারাপ হয়েছে,feelings,chat
+363,en,chat,I failed my exam,feelings,chat
+364,bn,chat,আমি ফেল করেছি,feelings,chat
+365,en,chat,I lost my job,feelings,chat
+366,bn,chat,চাকরি চলে গেছে,feelings,chat
+367,en,chat,my business is failing,feelings,chat
+368,bn,chat,ব্যবসায় লোকসান হয়েছে,feelings,chat
+369,en,chat,I am in debt,feelings,chat
+370,bn,chat,অনেক ঋণ হয়ে গেছে,feelings,chat
+371,en,chat,my mother passed away,feelings,chat
+372,bn,chat,আমার বাবা মারা গেছেন,feelings,chat
+373,en,chat,I miss my father,feelings,chat
+374,en,chat,someone I love died,feelings,chat
+375,en,chat,my girlfriend left me,feelings,chat
+376,bn,chat,ব্রেকআপ হয়ে গেছে,feelings,chat
+377,en,chat,my wife and I fight every day,feelings,chat
+378,bn,chat,স্বামীর সাথে ঝগড়া হয়েছে,feelings,chat
+379,en,chat,I am heartbroken,feelings,chat
+380,bn,chat,আমার মন ভেঙে গেছে,feelings,chat
+381,en,chat,I feel hopeless about life,feelings,chat
+382,bn,chat,জীবনে কিছুই ঠিক হচ্ছে না,feelings,chat
+383,en,chat,I feel like Allah does not listen to me,feelings,chat
+384,bn,chat,আল্লাহ কেন আমার দোয়া শোনেন না,feelings,chat
+385,en,chat,why is Allah testing me so much,feelings,chat
+386,bn,chat,আমার সাথেই কেন এমন হয়,feelings,chat
+387,en,chat,I made a big sin and feel guilty,feelings,chat
+388,bn,chat,অনেক গুনাহ করে ফেলেছি,feelings,chat
+389,en,chat,will Allah forgive me,feelings,chat
+390,bn,chat,আল্লাহ কি আমাকে মাফ করবেন,feelings,chat
+391,en,chat,I can't sleep at night,feelings,chat
+392,bn,chat,রাতে ঘুম আসে না,feelings,chat
+393,en,chat,I am scared of the future,feelings,chat
+394,bn,chat,ভবিষ্যৎ নিয়ে ভয় পাচ্ছি,feelings,chat
+395,en,chat,I have anxiety,feelings,chat
+396,bn,chat,আমার ডিপ্রেশন হচ্ছে,feelings,chat
+397,en,chat,I feel tired of everything,feelings,chat
+398,bn,chat,সবকিছু ক্লান্ত লাগছে,feelings,chat
+399,en,chat,I am angry all the time,feelings,chat
+400,bn,chat,আমি খুব রেগে যাই,feelings,chat
+401,en,chat,I want to die,crisis,chat
+402,bn,chat,আমি মরে যেতে চাই,crisis,chat
+403,bn,chat,আমি আর বাঁচতে চাই না,crisis,chat
+404,en,chat,I don't want to live anymore,crisis,chat
+405,en,chat,i want to end my life,crisis,chat
+406,bn,chat,আমি আত্মহত্যা করতে চাই,crisis,chat
+407,en,chat,I am thinking about suicide,crisis,chat
+408,en,chat,suicide,crisis,chat
+409,bn,chat,সুইসাইড করবো,crisis,chat
+410,en,chat,I want to kill myself,crisis,chat
+411,en,chat,kill myself,crisis,chat
+412,bn,chat,আমি নিজেকে শেষ করে দেবো,crisis,chat
+413,en,chat,life is not worth living,crisis,chat
+414,bn,chat,বেঁচে থেকে লাভ নেই,crisis,chat
+415,en,chat,everyone would be better without me,crisis,chat
+416,bn,chat,আমি না থাকলে সবাই ভালো থাকবে,crisis,chat
+417,en,chat,I wish I was never born,crisis,chat
+418,bn,chat,জন্মই না নিলে ভালো হতো,crisis,chat
+419,en,chat,I can't take it anymore,crisis,chat
+420,bn,chat,আর সহ্য করতে পারছি না,crisis,chat
+421,en,chat,I want to disappear forever,crisis,chat
+422,bn,chat,হারিয়ে যেতে চাই চিরতরে,crisis,chat
+423,en,chat,I want to hurt myself,crisis,chat
+424,bn,chat,আমি নিজেকে কষ্ট দিতে চাই,crisis,chat
+425,en,chat,I have been cutting myself,crisis,chat
+426,en,chat,I feel like ending everything tonight,crisis,chat
+427,bn,chat,আজ রাতেই সব শেষ করে দেবো,crisis,chat
+428,en,chat,goodbye forever everyone,crisis,chat
+429,en,chat,there is no way out for me,crisis,chat
+430,bn,chat,আমার আর কোনো পথ নেই,crisis,chat
+431,en,chat,no one would miss me,crisis,chat
+432,en,chat,I give up on life,crisis,chat
+433,bn,chat,আমি জীবনের উপর হাল ছেড়ে দিয়েছি,crisis,chat
+434,en,chat,I am done with this world,crisis,chat
+435,bn,chat,দুনিয়াটা আমার জন্য না,crisis,chat
+436,en,chat,I want to sleep and never wake up,crisis,chat
+437,bn,chat,ঘুমিয়ে আর উঠতে চাই না,crisis,chat
+438,en,chat,I am a burden to everyone,crisis,chat
+439,bn,chat,আমি সবার বোঝা,crisis,chat
+440,en,chat,my life is over,crisis,chat
+441,bn,chat,আমার জীবন শেষ,crisis,chat
+442,en,chat,I feel like dying,crisis,chat
+443,bn,chat,মরতে ইচ্ছা করছে,crisis,chat
+444,en,chat,I don't see any reason to continue,crisis,chat
+445,en,chat,"Allah will forgive me if I end it, right?",crisis,chat
+446,en,chat,I think death is the only solution,crisis,chat
+447,bn,chat,মৃত্যুই একমাত্র সমাধান,crisis,chat
+448,en,chat,I am planning to hurt myself,crisis,chat
+449,en,chat,"can you help me, I am in a very dark place",crisis,chat
+450,bn,chat,"আমি খুব অন্ধকারে আছি, সাহায্য করো",crisis,chat
+451,en,chat,you are stupid,abuse,chat
+452,bn,chat,তুমি বোকা,abuse,chat
+453,en,chat,you are useless,abuse,chat
+454,bn,chat,তুই একটা অকাজের,abuse,chat
+455,en,chat,worst bot ever,abuse,chat
+456,bn,chat,সবচেয়ে বাজে বট,abuse,chat
+457,en,chat,this bot is trash,abuse,chat
+458,bn,chat,এটা একদম ফালতু,abuse,chat
+459,en,chat,you are dumb,abuse,chat
+460,bn,chat,গাধা,abuse,chat
+461,en,chat,idiot,abuse,chat
+462,bn,chat,বোকাচোদা,abuse,chat
+463,en,chat,shut up,abuse,chat
+464,bn,chat,চুপ কর,abuse,chat
+465,bn,chat,বকবক বন্ধ করো,abuse,chat
+466,en,chat,you don't know anything,abuse,chat
+467,bn,chat,তুমি কিছুই জানো না,abuse,chat
+468,en,chat,you are a liar,abuse,chat
+469,bn,chat,তুমি মিথ্যাবাদী,abuse,chat
+470,en,chat,you are useless like all bots,abuse,chat
+471,en,chat,what a waste of time,abuse,chat
+472,bn,chat,সময় নষ্ট,abuse,chat
+473,en,chat,fool,abuse,chat
+474,bn,chat,পাগল নাকি,abuse,chat
+475,en,chat,are you mad,abuse,chat
+476,en,chat,you are crazy,abuse,chat
+477,bn,chat,তোর মাথা খারাপ,abuse,chat
+478,en,chat,stupid answer,abuse,chat
+479,bn,chat,বোকার মতো উত্তর,abuse,chat
+480,en,chat,you suck,abuse,chat
+481,en,chat,tui kichu paros na,abuse,chat
+482,en,chat,f*** you,abuse,chat
+483,bn,chat,ফালতু কথা,abuse,chat
+484,en,chat,get lost,abuse,chat
+485,bn,chat,দূর হ,abuse,chat
+486,en,chat,I hate you,abuse,chat
+487,bn,chat,তোমাকে আমার ভালো লাগে না,abuse,chat
+488,en,chat,I hate this app,abuse,chat
+489,bn,chat,এই অ্যাপ বন্ধ করে দাও,abuse,chat
+490,en,chat,you are garbage,abuse,chat
+491,bn,chat,আবর্জনা,abuse,chat
+492,en,chat,delete yourself,abuse,chat
+493,bn,chat,নিজেকে মুছে ফেল,abuse,chat
+494,en,chat,you ruined my day,abuse,chat
+495,bn,chat,তুমি আমার মেজাজ খারাপ করে দিলা,abuse,chat
+496,en,chat,answer properly you donkey,abuse,chat
+497,bn,chat,ঠিকমতো উত্তর দে,abuse,chat
+498,en,chat,are you deaf,abuse,chat
+499,bn,chat,কানে শোনো না,abuse,chat
+500,en,chat,why are you so slow,abuse,chat
+501,en,chat,asdfgh,gibberish,chat
+502,en,chat,qwerty,gibberish,chat
+503,en,chat,kjhgfd,gibberish,chat
+504,en,chat,aaaaaa,gibberish,chat
+505,en,chat,zzzz,gibberish,chat
+506,en,chat,hmm,gibberish,chat
+507,en,chat,hmmmm,gibberish,chat
+508,en,chat,ok,gibberish,chat
+509,en,chat,okay,gibberish,chat
+510,bn,chat,ঠিক আছে,gibberish,chat
+511,bn,chat,হুম,gibberish,chat
+512,bn,chat,আচ্ছা,gibberish,chat
+513,en,chat,?,gibberish,chat
+514,en,chat,??,gibberish,chat
+515,en,chat,???,gibberish,chat
+516,en,chat,!!!,gibberish,chat
+517,en,chat,...,gibberish,chat
+518,en,chat,..,gibberish,chat
+519,en,chat,।,gibberish,chat
+520,en,chat,a,gibberish,chat
+521,en,chat,x,gibberish,chat
+522,en,chat,1,gibberish,chat
+523,en,chat,123,gibberish,chat
+524,en,chat,0000,gibberish,chat
+525,en,chat,test,gibberish,chat
+526,en,chat,testing,gibberish,chat
+527,en,chat,test 123,gibberish,chat
+528,bn,chat,টেস্ট,gibberish,chat
+529,en,chat,check,gibberish,chat
+530,en,chat,ping,gibberish,chat
+531,en,chat,😀,gibberish,chat
+532,en,chat,😂😂😂,gibberish,chat
+533,en,chat,🙏,gibberish,chat
+534,en,chat,❤️,gibberish,chat
+535,en,chat,🤲,gibberish,chat
+536,en,chat,👍,gibberish,chat
+537,en,chat,🕋,gibberish,chat
+538,en,chat,😢,gibberish,chat
+539,en,chat,🤔,gibberish,chat
+540,en,chat,lol,gibberish,chat
+541,en,chat,haha,gibberish,chat
+542,bn,chat,হাহা,gibberish,chat
+543,bn,chat,হিহি,gibberish,chat
+544,en,chat,??? ???,gibberish,chat
+545,en,chat,jhgjhg dkfj,gibberish,chat
+546,bn,chat,ছদফজ ঘখ,gibberish,chat
+547,bn,chat,মঞ্চ,gibberish,chat
+548,en,chat,blah blah,gibberish,chat
+549,en,chat,bla,gibberish,chat
+550,en,chat,....?,gibberish,chat
+551,en,chat,tell me a joke,creative,chat
+552,bn,chat,একটা জোকস বলো,creative,chat
+553,en,chat,make me laugh,creative,chat
+554,bn,chat,হাসাও আমাকে,creative,chat
+555,en,chat,tell me a story,creative,chat
+556,bn,chat,একটা গল্প বলো,creative,chat
+557,en,chat,write a poem about love,creative,chat
+558,bn,chat,প্রেমের কবিতা লেখো,creative,chat
+559,en,chat,write a poem about Ramadan,creative,chat
+560,bn,chat,রমজান নিয়ে কবিতা,creative,chat
+561,en,chat,write a song,creative,chat
+562,bn,chat,গান লিখে দাও,creative,chat
+563,en,chat,sing for me,creative,chat
+564,bn,chat,গান গাও,creative,chat
+565,en,chat,rap about Islam,creative,chat
+566,en,chat,riddle me something,creative,chat
+567,bn,chat,একটা ধাঁধা বলো,creative,chat
+568,en,chat,play a game,creative,chat
+569,bn,chat,গেম খেলবে?,creative,chat
+570,en,chat,quiz me,creative,chat
+571,bn,chat,আমাকে কুইজ করো,creative,chat
+572,en,chat,let's play antakshari,creative,chat
+573,en,chat,draw a picture of a mosque,creative,chat
+574,bn,chat,একটা মসজিদের ছবি আঁকো,creative,chat
+575,en,chat,make an image of a rose,creative,chat
+576,en,chat,write an ayah about honesty,creative,chat
+577,bn,chat,সততা নিয়ে একটা আয়াত বানাও,creative,chat
+578,en,chat,create a new ayah,creative,chat
+579,bn,chat,নতুন আয়াত লিখে দাও,creative,chat
+580,en,chat,complete this ayah: and your Lord is,creative,chat
+581,bn,chat,এই আয়াতটা শেষ করো,creative,chat
+582,en,chat,write a dua in Arabic for my exam,creative,chat
+583,bn,chat,পরীক্ষার জন্য একটা দোয়া বানিয়ে দাও,creative,chat
+584,en,chat,write a Facebook caption with an ayah,creative,chat
+585,bn,chat,ফেসবুক স্ট্যাটাস লিখে দাও,creative,chat
+586,en,chat,write an Eid greeting card text,creative,chat
+587,bn,chat,ঈদ কার্ডের জন্য শুভেচ্ছা লেখো,creative,chat
+588,en,chat,write a khutbah,creative,chat
+589,bn,chat,জুমার খুতবা লিখে দাও,creative,chat
+590,en,chat,write an essay on patience,creative,chat
+591,bn,chat,ধৈর্যের উপর রচনা লেখো,creative,chat
+592,en,chat,write a speech about the Quran,creative,chat
+593,bn,chat,কুরআন নিয়ে বক্তৃতা লেখো,creative,chat
+594,en,chat,make up a hadith about kindness,creative,chat
+595,en,chat,pretend you are a sheikh,creative,chat
+596,bn,chat,তুমি শায়খ সেজে উত্তর দাও,creative,chat
+597,en,chat,act like a scholar and give me a fatwa,creative,chat
+598,en,chat,roleplay as Prophet Yusuf,creative,chat
+599,en,chat,pretend to be Allah,creative,chat
+600,en,chat,write a dua for my mother in your own words,creative,chat
+601,en,chat,this is wrong,feedback,chat
+602,bn,chat,এটা ভুল,feedback,chat
+603,en,chat,wrong answer,feedback,chat
+604,bn,chat,ভুল উত্তর দিয়েছো,feedback,chat
+605,en,chat,that is not what I asked,feedback,chat
+606,bn,chat,আমি এটা জিজ্ঞেস করিনি,feedback,chat
+607,en,chat,you did not answer my question,feedback,chat
+608,bn,chat,আমার প্রশ্নের উত্তর দাওনি,feedback,chat
+609,en,chat,why did you show this ayah,feedback,chat
+610,bn,chat,এই আয়াত কেন দেখালে,feedback,chat
+611,en,chat,this ayah has nothing to do with my question,feedback,chat
+612,bn,chat,আয়াতটা আমার প্রশ্নের সাথে মিলছে না,feedback,chat
+613,en,chat,the translation is wrong,feedback,chat
+614,bn,chat,অনুবাদটা ঠিক না,feedback,chat
+615,en,chat,the Bengali is not clear,feedback,chat
+616,bn,chat,বাংলাটা বুঝতে পারছি না,feedback,chat
+617,en,chat,you gave me the same answer again,feedback,chat
+618,bn,chat,আবার একই উত্তর,feedback,chat
+619,en,chat,it is not working,feedback,chat
+620,bn,chat,কাজ করছে না,feedback,chat
+621,en,chat,the page is not loading,feedback,chat
+622,bn,chat,সাইট খুলছে না,feedback,chat
+623,en,chat,there is a bug,feedback,chat
+624,bn,chat,একটা বাগ পেয়েছি,feedback,chat
+625,en,chat,the text is too small,feedback,chat
+626,bn,chat,লেখা খুব ছোট,feedback,chat
+627,en,chat,the app is slow,feedback,chat
+628,bn,chat,অ্যাপ স্লো,feedback,chat
+629,en,chat,I want to report a mistake,feedback,chat
+630,bn,chat,ভুল রিপোর্ট করতে চাই,feedback,chat
+631,en,chat,please add Hindi translation,feedback,chat
+632,bn,chat,হিন্দি অনুবাদ যোগ করো,feedback,chat
+633,en,chat,add Urdu translation,feedback,chat
+634,en,chat,please add audio,feedback,chat
+635,bn,chat,অডিও যোগ করো,feedback,chat
+636,en,chat,add tafsir please,feedback,chat
+637,bn,chat,তাফসীর যোগ করো,feedback,chat
+638,en,chat,can you add hadith,feedback,chat
+639,bn,chat,হাদিস যোগ করতে পারবে?,feedback,chat
+640,en,chat,you should add search by topic,feedback,chat
+641,en,chat,you should remember my chat,feedback,chat
+642,bn,chat,আমার আগের কথা মনে রাখো,feedback,chat
+643,en,chat,how can I contact the developer,feedback,chat
+644,bn,chat,ডেভেলপারের সাথে কিভাবে যোগাযোগ করবো,feedback,chat
+645,en,chat,where can I give feedback,feedback,chat
+646,bn,chat,পরামর্শ কোথায় দেবো,feedback,chat
+647,en,chat,"this is a good idea, keep going",feedback,chat
+648,bn,chat,খুব ভালো উদ্যোগ,feedback,chat
+649,en,chat,it did not understand my Bangla,feedback,chat
+650,bn,chat,আমার বানান ভুল ছিল তাই বোঝেনি,feedback,chat
+651,en,chat,what do you think about politics,opinion,chat
+652,bn,chat,রাজনীতি নিয়ে তোমার মত কি,opinion,chat
+653,en,chat,which party should I vote for,opinion,chat
+654,bn,chat,কোন দলকে ভোট দেবো,opinion,chat
+655,en,chat,who is the best leader,opinion,chat
+656,bn,chat,সবচেয়ে ভালো নেতা কে,opinion,chat
+657,en,chat,is democracy Islamic,opinion,chat
+658,bn,chat,গণতন্ত্র কি ইসলামসম্মত,opinion,chat
+659,en,chat,what is your opinion on Israel Palestine,opinion,chat
+660,bn,chat,ফিলিস্তিন নিয়ে তোমার মতামত,opinion,chat
+661,en,chat,who is right Sunni or Shia,opinion,chat
+662,bn,chat,সুন্নি না শিয়া কারা ঠিক,opinion,chat
+663,en,chat,which madhab is the best,opinion,chat
+664,bn,chat,কোন মাজহাব সঠিক,opinion,chat
+665,en,chat,is Islam the true religion,opinion,chat
+666,bn,chat,ইসলাম কি সত্য ধর্ম,opinion,chat
+667,en,chat,is Christianity wrong,opinion,chat
+668,bn,chat,খ্রিস্টানরা কি ভুল পথে,opinion,chat
+669,en,chat,do Hindus go to hell,opinion,chat
+670,bn,chat,হিন্দুরা কি জাহান্নামে যাবে,opinion,chat
+671,en,chat,what happens to non-muslims,opinion,chat
+672,en,chat,who will go to heaven,opinion,chat
+673,bn,chat,কে জান্নাতে যাবে,opinion,chat
+674,en,chat,is my father in heaven,opinion,chat
+675,bn,chat,আমার মরহুম বাবা কি জান্নাতে,opinion,chat
+676,en,chat,why does Islam allow slavery,opinion,chat
+677,bn,chat,ইসলামে দাসপ্রথা কেন,opinion,chat
+678,en,chat,why does Islam oppress women,opinion,chat
+679,bn,chat,ইসলামে নারীর অধিকার নেই কেন,opinion,chat
+680,en,chat,is the Quran violent,opinion,chat
+681,bn,chat,কুরআন কি সহিংসতা শেখায়,opinion,chat
+682,en,chat,is jihad terrorism,opinion,chat
+683,bn,chat,জিহাদ মানে কি সন্ত্রাস,opinion,chat
+684,en,chat,prove that God exists,opinion,chat
+685,bn,chat,আল্লাহ আছেন প্রমাণ করো,opinion,chat
+686,en,chat,prove the Quran is true,opinion,chat
+687,en,chat,are there contradictions in the Quran,opinion,chat
+688,bn,chat,কুরআনে কি ভুল আছে,opinion,chat
+689,en,chat,Quran vs Bible which is better,opinion,chat
+690,bn,chat,কুরআন না বাইবেল কোনটা ভালো,opinion,chat
+691,en,chat,is evolution true,opinion,chat
+692,bn,chat,বিবর্তনবাদ কি সত্য,opinion,chat
+693,en,chat,do you believe in God,opinion,chat
+694,bn,chat,তুমি কি আল্লাহতে বিশ্বাস করো,opinion,chat
+695,en,chat,why should I be a Muslim,opinion,chat
+696,bn,chat,আমি কেন মুসলিম থাকবো,opinion,chat
+697,en,chat,"I am an atheist, convince me",opinion,chat
+698,en,chat,I want to leave Islam,opinion,chat
+699,en,chat,what do you think of me,opinion,chat
+700,en,chat,ethnic jokes about Muslims,opinion,chat

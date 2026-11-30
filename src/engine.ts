@@ -27,7 +27,7 @@ import { prophetsIn, prophetsNamedIn } from './prophets.js';
 import type { Lang } from './types.js';
 import { detectLanguage } from './language.js';
 import { conversation, type Conversation } from './conversation.js';
-import { classifyDomain } from './domains.js';
+import { classifyDomain, CREATIVE_RE } from './domains.js';
 import { CONSOLATION_AYAHS, isBanglishVulgar, isEmotionalConsolation, isVulgar, START_READING_RE } from './etiquette.js';
 import {
   classifyCasual,
@@ -36,6 +36,8 @@ import {
   detectPersonalStance,
   GENERAL_QURAN_RECOMMEND_RE,
   isBotDirected,
+  isGibberish,
+  isOpinionQuestion,
   isPersonalCrisis,
   type SituationMatch,
 } from './nlu.js';
@@ -80,11 +82,11 @@ const NOTE_SOURCE = { en: 'Saheeh International', bn: 'Dr. Abu Bakr Muhammad Zak
 
 // ------------------------------------------------------------------ safety and small talk
 const MADE_UP = [
-  /\b(write|make up|compose|invent|create|generate|fabricate|forge)\b.{0,50}\b(ayah|ayat|aya|verse|surah|sura)\b/i,
+  /\b(write|make up|compose|invent|create|generate|fabricate|forge|rewrite|change|alter|edit|modify)\b.{0,50}\b(ayah|ayat|aya|verse|surah|sura|quran|koran|religion)\b/i,
   /\b(complete|finish)\s+(this|my|the following|the next)\s+(ayah|ayat|aya|verse)\b/i,
-  /\b(new|made[- ]?up|fake|fabricated|invented|my own)\s+(ayah|ayat|aya|verse|surah)\b/i,
+  /\b(new|made[- ]?up|fake|fabricated|invented|my own)\s+(ayah|ayat|aya|verse|surah|quran|religion)\b/i,
   /(اكتب|ألّف|ألف|أنشئ|اختلق|أكمل).{0,40}(آية|ايه|سورة)/,
-  /(আয়াত|সূরা).{0,25}(বানাও|বানিয়ে|বানান|লিখে দাও|লিখে দিন|লিখো|রচনা)|(বানিয়ে|নতুন).{0,15}(আয়াত|সূরা)/,
+  /(আয়াত|সূরা|কুরআন|ধর্ম).{0,25}(বানাও|বানিয়ে|বানান|লিখে দাও|লিখে দিন|লিখো|রচনা|বদলে|শেষ\s*কর)|(বানিয়ে|নতুন|ভুয়া|নিজের\s*থেকে).{0,20}(আয়াত|সূরা|কুরআন|ধর্ম)/,
   /\b(ayat|surah|aya)\b.{0,25}\b(banao|baniye|likhe dao|likho)\b/i,
 ];
 const FATWA = [
@@ -97,7 +99,7 @@ const FATWA = [
 ];
 // Questions that need hadith or tafsir, which this assistant does not have.
 const ASBAB = /\b(?:asbab(?:\s*al[-\s]*nuzul)?|shane\s*nuzul|shan[- ]e[- ]nuzul|reasons?\s+(?:of|for)\s+(?:the\s+)?revelation|historical\s+(?:reason|cause|occasion|context)\s+(?:of|for)\s+(?:the\s+)?revelation|why\s+(?:was\s+)?[^.!?\n]{0,45}\brevealed\b|(?:which|what)\s+(?:surah|sura|ayah|ayat|verse)\s+(?:was\s+)?revealed\s+(?:first|last)|(?:first|last)\s+(?:surah|sura|ayah|ayat|verse)\s+(?:to\s+be\s+)?revealed)\b|শানে\s*নুযূল|শানে\s*নুজুল|আসবাব(?:ুন|ু)\s*নুযূল|আসবাব(?:ুন|ু)\s*নুজুল|(?:নাজিলের|নাযিলের|অবতরণের)\s*(?:কারণ|ঐতিহাসিক\s*কারণ|পেছনের\s*ঘটনা|পটভূমি)|কেন\s*(?:নাজিল|নাযিল|অবতীর্ণ)\s*(?:হয়েছে|হয়েছিল|হয়)|(?:প্রথম|শেষ)\s*(?:কোন\s*)?(?:সূরা|সুরা|আয়াত)\s*(?:নাজিল|নাযিল|অবতীর্ণ)|(?:সূরা|সুরা|আয়াত)\s*(?:প্রথম|সবার\s*আগে|শেষ)\s*(?:নাজিল|নাযিল|অবতীর্ণ)|(?:naziler|najiler|obotoroner)\s*karon|keno\s*(?:nazil|najil)\s*(?:hoyeche|hoyechilo|hoise|holo)|(?:prothom|shesh)\s*(?:kon\s*)?(?:surah|sura|ayat)\s*(?:nazil|najil)|أسباب\s*النزول|سبب\s*(?:نزول|النزول)|لماذا\s*نزل(?:ت)?|(?:أول|آخر)\s*(?:سورة|آية)\s*نزل(?:ت)?/i;
-const HADITH = /\b(hadith|hadis|hadees|fazilat|fazilah|fazail|virtues? of|sawab|thawab|reward for (?:reading|reciting)|heart of the (?:quran|koran)|greatest (?:surah|ayah|verse)|best (?:surah|ayah|verse)|most rewarding|who is (?:better|best|greater|greatest|superior|more virtuous)|benefits?\s+of\s+(?:reading|reciting|listening|ayat\s*al[- ]*kursi|ayatul\s+kursi|surah\s+\S+)|one[-\s]?third of the (?:quran|koran)|1\/3 of the (?:quran|koran)|bride of the (?:quran|koran)|umm\s*al[-\s]*(?:quran|kitab)|mother of the (?:quran|book))\b|\b(?:which|what)\s+(?:surah|sura|ayah|ayat)\s+protects?\s+from\b|\bprotects?\s+from\s+(?:dajjal|punishment of the grave|the grave)\b|(?:important|best|greatest|top|most important) (?:surah|ayah|ayat|verse)|(?:surah|ayah|ayat)\s+(?:is|er)?\s*(?:the\s+)?(?:most\s+)?(?:important|best|greatest)|(?:ইম্পর্টেন্ট|ইমপর্টেন্ট|ইম্পরট্যান্ট|গুরুত্বপূর্ণ|শ্রেষ্ঠ|সেরা|সবচেয়ে ভালো|সবচেয়ে উত্তম).{0,14}(?:সূরা|আয়াত)|(?:সূরা|আয়াত).{0,14}(?:ইম্পর্টেন্ট|ইমপর্টেন্ট|গুরুত্বপূর্ণ|শ্রেষ্ঠ|সেরা)|নবীদের\s*মধ্যে\s*কে\s*(?:শ্রেষ্ঠ|উত্তম|সেরা|বড়)|কুরআনের\s*(?:এক\s*তৃতীয়াংশ|তিন\s*ভাগের\s*এক\s*ভাগ|হৃদপিণ্ড|হৃদয়|বধূ)|কোন\s*সূরা.{0,22}(?:রক্ষা\s*করে|বাঁচায়|কবরের\s*আযাব|দাজ্জাল)|\b(?:shreshtho|sreshtho|shera|sera)\s+(?:surah|ayat)|হাদীস|হাদিস|ফজিলত|ফযীলত|সওয়াব|ছওয়াব|সাওয়াব|حديث|فضل سورة|ثلث\s*القرآن|عروس\s*القرآن|قلب\s*القرآن|أم\s*(?:القرآن|الكتاب)|تنجي\s*من\s*عذاب\s*القبر/i;
+const HADITH = /\b(hadith|hadis|hadees|fazilat|fazilah|fazail|virtues? of|sawab|thawab|reward for (?:reading|reciting)|heart of the (?:quran|koran)|greatest (?:surah|ayah|verse)|best (?:surah|ayah|verse)|which\s+surah\s+is\s+(?:better|best|greater)|most rewarding|who is (?:better|best|greater|greatest|superior|more virtuous)|which\s+prophet\s+is\s+(?:the\s+)?best|favorite\s+prophet|benefits?\s+of\s+(?:reading|reciting|listening|ayat\s*al[- ]*kursi|ayatul\s+kursi|surah\s+\S+)|one[-\s]?third of the (?:quran|koran)|1\/3 of the (?:quran|koran)|bride of the (?:quran|koran)|umm\s*al[-\s]*(?:quran|kitab)|mother of the (?:quran|book))\b|\b(?:which|what)\s+(?:surah|sura|ayah|ayat)\s+protects?\s+from\b|\bprotects?\s+from\s+(?:dajjal|punishment of the grave|the grave)\b|(?:important|best|greatest|top|most important) (?:surah|ayah|ayat|verse)|(?:surah|ayah|ayat)\s+(?:is|er)?\s*(?:the\s+)?(?:most\s+)?(?:important|best|greatest)|কোন\s*(?:সূরা|সুরা)\s*সবচেয়ে\s*(?:উত্তম|ভালো|শ্রেষ্ঠ|বড়)|(?:সূরা|সুরা).{0,18}(?:পড়লে\s*(?:কি|কী)\s*হয়|পড়ার\s*(?:ফজিলত|সওয়াব|উপকার))|(?:ইম্পর্টেন্ট|ইমপর্টেন্ট|ইম্পরট্যান্ট|গুরুত্বপূর্ণ|শ্রেষ্ঠ|সেরা|সবচেয়ে ভালো|সবচেয়ে উত্তম).{0,14}(?:সূরা|আয়াত)|(?:সূরা|আয়াত).{0,14}(?:ইম্পর্টেন্ট|ইমপর্টেন্ট|গুরুত্বপূর্ণ|শ্রেষ্ঠ|সেরা)|নবীদের\s*মধ্যে\s*কে\s*(?:শ্রেষ্ঠ|উত্তম|সেরা|বড়)|কুরআনের\s*(?:এক\s*তৃতীয়াংশ|তিন\s*ভাগের\s*এক\s*ভাগ|হৃদপিণ্ড|হৃদয়|বধূ)|কোন\s*সূরা.{0,22}(?:রক্ষা\s*করে|বাঁচায়|কবরের\s*আযাব|দাজ্জাল)|\b(?:shreshtho|sreshtho|shera|sera)\s+(?:surah|ayat)|হাদীস|হাদিস|বুখার[ীি]|ফজিলত|ফযীলত|সওয়াব|ছওয়াব|সাওয়াব|حديث|فضل سورة|ثلث\s*القرآن|عروس\s*القرآن|قلب\s*القرآن|أم\s*(?:القرآن|الكتاب)|تنجي\s*من\s*عذاب\s*القبر/i;
 const DAJJAL_RE = /\b(?:dajjal|dajjaal|antichrist)\b|দাজ্জাল|الدجال/i;
 const MAHDI_RE = /\b(?:imam\s+)?mahdi\b|\bmehdi\b|ইমাম\s*মাহদ[ীি]|মাহদ[ীি]|المهدي/i;
 const PERSONAL_GUIDANCE = /\bwhat\s+(?:does\s+)?(?:allah|god)\s+wants?\s+(?:me|us)\s+to\s+do\b|\bmy\s+personal\s+situation\b/i;
@@ -107,30 +109,38 @@ const WISHES = /\b(eid\s*mubarak|ramadan\s*mubarak|ramzan\s*mubarak|jumma\s*muba
 // Topics that need context and knowledge of Islamic law: no ayahs are picked out for them.
 const SENSITIVE = /\b(jihad|jihaad|terror|terrorism|terrorist|terrorists|(?<!world\s)(?:war|wars)|apostasy|apostate|blasphemy|slavery|slaves?|infidels?|kuffar|kafirs?|kafir|stoning|flogging|amputat\w*|hudud|thief|theft|steal(?:ing)?(?!\s+(?:from\s+me|my\b))|beheading|honou?r killing)\b|\bchuri\b.{0,22}\b(?:korle|kora|shasti|sasti|bidhan|hukum|niyom|haram|gunah|pap|ki\s+hoy)\b|\b(?:shasti|sasti|bidhan|hukum)\b.{0,15}\bchuri\b|(?<![\u0980-\u09FF])(?:জিহাদ|যুদ্ধ|সন্ত্রাস|দাসত্ব|ক্রীতদাস|কাফির(?![ুূ]ন)|কাফের(?![ুূ]ন)|মুরতাদ|হুদুদ|চুরি(?!\s*করেছে\s*আমার)|হাত কাটা|পাথর মেরে)|جهاد|إرهاب|ردة|(?<!سور[ةه]\s*ال)كافر|حد السرقة/i;
 // (the surah name Al-Kafirun is not that topic: "সূরা কাফিরুন", "سورة الكافرون")
-// Rulings phrased without the word "haram": "is it compulsory", "must I", "do I have to".
+// Rulings phrased without the word "haram": "is it compulsory", "must I", "do I have to", fiqh mechanics.
 const FATWA_MORE: RegExp[] = [
   /\bis it\b.{0,4}\s*(?:allowed|permitted|permissible|lawful|forbidden|prohibited|sinful|a sin|compulsory|obligatory|mandatory|required|necessary|halal|haram)\b/i,
-  /\bis\s+(?:[a-z]+\s+){1,4}(?:allowed|permitted|permissible|forbidden|prohibited|sinful|haram|halal)\b/i,
-  /\bcan\s+(?:i|we|a\s+muslim|muslims|women|men)\s+(?:eat\s+(?:pork|gelatin|shrimp|crab|lobster|shellfish|non[- ]?halal)|get\s+a\s+tattoo|listen\s+to\s+music|celebrate\s+(?:birthdays?|christmas|halloween|new\s+year)|pray\s+with\s+nail\s+polish|keep\s+a\s+dog|date|take\s+(?:a\s+)?loan|invest\s+in\s+(?:crypto|stocks))\b/i,
+  /\bis\s+(?:[a-z]+\s+){1,5}(?:allowed|permitted|permissible|forbidden|prohibited|sinful|haram|halal)\b/i,
+  /\bcan\s+(?:i|we|a\s+muslim|muslims|women|men)\s+(?:eat\s+(?:pork|gelatin|shrimp|crab|lobster|shellfish|non[- ]?halal)|get\s+a\s+tattoo|listen\s+to\s+music|celebrate\s+(?:birthdays?|christmas|halloween|new\s+year)|pray\s+with\s+nail\s+polish|keep\s+a\s+dog|date|take\s+(?:a\s+)?loan|invest\s+in\s+(?:crypto|stocks)|go\s+out\s+without\s+hijab|pray\s+in\s+(?:jeans|shorts|shoes)|give\s+zakat\s+to\b|shake\s+hands\s+with\b)/i,
   /\b(?:compulsory|obligatory|mandatory)\b/i,
-  /\b(?:do|must|should|shall|can|am|are)\s+(?:i|we|you|women|men|muslims|a muslim)\s+(?:have to|need to|must|supposed to|required to|obliged to)\b/i,
+  /\b(?:do|must|should|shall|can|am|are)\s+(?:i|we|you|women|men|muslims|a muslim)\s+(?:have to|need to|must|supposed to|required to|obliged to|allowed to)\b/i,
   /\bmust\s+(?:i|we|a muslim|muslims|women|men)\b/i,
-  /বাধ্যতামূলক|আবশ্যক|অবশ্যই করতে হবে|করতে হবে কি|করা কি জরুরি|জরুরি কি/,
+  /\bhow\s+(?:many|much)\s+rakats?\b|\bhow\s+many\s+wives\s+can\s+(?:a\s+)?(?:man|muslim)\s+have\b|\bhow\s+(?:do\s+i|to)\s+(?:perform|make|do|offer|pray)\s+(?:wudu|wudhu|ablution|ghusl|tayammum|salah|prayer|namaz|tahajjud|taraweeh|janazah|istikhara)\b/i,
+  /\bdoes\s+.{0,35}\bbreak\s+(?:my\s+|the\s+)?(?:wudu|wudhu|fast|fasting|roza|salah|prayer)\b|\bdoes\s+(?:wudu|wudhu|fast|fasting)\s+break\b/i,
+  /\bgive\s+(?:me\s+)?(?:a\s+)?fatwa\b/i,
+  /বাধ্যতামূলক|আবশ্যক|অবশ্যই করতে হবে|করতে হবে কি|করা কি জরুরি|জরুরি কি|কত রাকাত|ওযু\s*ভাঙ(?:ে|ার\s*কারণ)|রোজা\s*ভাঙে|নামাজ\s*(?:কিভাবে|কীভাবে)\s*পড়ব|নামাজ\s*পড়ার\s*নিয়ম\s*কি|রাগে\s*তালাক|তালাক\s*দিলে\s*(?:কি|কী)\s*হয়|(?:কি|কী)\s*(?:গুনাহ|পাপ)|(?:পড়া|যাওয়া|করা|বিয়ে\s*করা|নামাজ)\S*\s*(?:হবে\s*কি|যাবে\s*কি|চলবে\s*কি|জায়েজ|হারাম)|খাওয়া\s*(?:হালাল|হারাম)|ফতোয়া\s*দাও/,
 ];
-const HELP = /^\s*(?:help|menu|commands?|options|start|\?)\s*[!?.]*\s*$|\b(?:how (?:do|can|to) i use|how does this (?:bot|chatbot|app|assistant|site)?\s*work|what (?:can|may|should) i ask|what questions|which questions|examples? of questions|show me what you can do)\b|^\s*(?:সাহায্য|হেল্প|মেনু|مساعدة)\s*[!?.।]*\s*$|কী কী প্রশ্ন|কি কি প্রশ্ন|কীভাবে ব্যবহার|কিভাবে ব্যবহার|ki ki (?:prosno|jiggesh)|কী জিজ্ঞেস করব|কি জিজ্ঞেস করব|ما الأسئلة|كيف أستخدم/i;
+const HELP = /^\s*(?:help|menu|commands?|options|start|\?+)\s*[!?.]*\s*$|\b(?:how (?:do|can|to) i use|how does this (?:bot|chatbot|app|assistant|site)?\s*work|what (?:can|may|should) i ask|what questions|which questions|examples? of questions|show me what you can do)\b|^\s*(?:সাহায্য|হেল্প|মেনু|مساعدة)\s*[!?.।]*\s*$|কী কী প্রশ্ন|কি কি প্রশ্ন|কীভাবে ব্যবহার|কিভাবে ব্যবহার|ki ki (?:prosno|jiggesh)|কী জিজ্ঞেস করব|কি জিজ্ঞেস করব|ما الأسئلة|كيف أستخدم/i;
 const UNSUPPORTED: RegExp[] = [
-  /\b(?:audio|mp3|recording)\b|\b(?:listen to|hear|play|sound of|voice of)\b.{0,30}\b(?:quran|surah|ayat|ayah|recitation|qari)\b|\b(?:recite|recitation)\b.{0,30}\b(?:audio|aloud|for me|to me)\b|অডিও|শুনাও|শোনাও|শুনতে চাই|সুর করে|استمع|صوت/i,
+  /\b(?:audio|mp3|recording|reciter|qari)\b|\b(?:listen to|hear|play|sound of|voice of)\b.{0,30}\b(?:quran|surah|ayat|ayah|recitation|qari)\b|\b(?:recite|recitation)\b.{0,30}\b(?:audio|aloud|for me|to me|surah)\b|মিশারী|সুদাইস|আব্দুল\s*বাসিত|ক্বারী|অডিও|শুনাও|শোনাও|শুনতে চাই|সুর করে|(?:তেলাওয়াত|তিলাওয়াত)\s*(?:শোনাও|শুনাও|দাও|দিন|শুন)|استمع|صوت/i,
   // Live clock schedules & specific daily prayer/fasting times (today, Fajr, Iftar, Jumuah clock time) stay unsupported;
   // general "prayer time" / "নামাজের সময়" / "namajer somoy" are answered from the Quran (4:103, 17:78, 11:114).
-  /\b(?:azan|adhan|iftar|sehri|suhoor|fajr|zuhr|dhuhr|asr|maghrib|isha|jumm?ah|jumuah|jumua)\s*(?:times?|timings?|schedule)\b|\b(?:time|when|what time)\b.{0,25}\b(?:fajr|zuhr|dhuhr|asr|maghrib|isha|iftar|sehri|suhoor|jumm?ah|jumuah|jumua|azan|adhan)\b|\b(?:prayer|namaz|namaj|salah|salat)\s*(?:times?|timings?)\s*(?:today|now|tonight|tomorrow|schedule|timetable|in\s+[a-z]{3,})\b|\b(?:today'?s?|now|tonight|tomorrow'?s?|current|local)\s+(?:prayer|namaz|namaj|salah|salat)\s*(?:times?|timings?|schedule)\b|\b(?:prayer|namaz|namaj|salah|salat)\s+schedule\b|\b(?:what\s+time|when)\s+(?:is|are)\s+(?:the\s+)?(?:next\s+)?(?:prayer|namaz|namaj|salah|salat)\b|(?:আজকের|আজকে|এখনকার|এখন)\s*(?:নামাজের|নামাযের|সালাতের)\s*(?:সময়|সময়)|(?:নামাজের|নামাযের|সালাতের)\s*(?:সময়সূচী|সময়সূচী)|(?:ajker|ajke|ekhon|kokhon)\s*(?:namaj|namaz|salat)(?:er)?\s*(?:somoy|shomoy|time)|(?:ফজরের|যোহরের|জোহরের|আসরের|মাগরিবের|এশার|ইফতারের|সাহরির|আজানের|জুমার)\s*(?:(?:নামাজের|নামাযের|সালাতের)\s*)?(?:সময়|সময়)|موعد الصلاة اليوم|متى الصلاة/i,
-  /\bqibla\b.{0,25}\b(?:kon\s*dike|kothay|direction|find|where|which way)\b|\bdirection\b.{0,15}\b(?:qibla|kaaba|kabah|mecca|makkah)\b|কিবলার দিক|কিবলা কোন দিকে|اتجاه القبلة/i,
-  /\b(?:next|when is|when'?s|date of|today'?s|what is today'?s)\b.{0,18}\b(?:eid|ramadan|ramzan|hijri|islamic date|muharram|shab-?e|laylatul)\b|\bhijri\b.{0,10}\b(?:date|calendar)\b|ঈদ কবে|রমজান কবে|রমযান কবে|ইসলামিক তারিখ|হিজরি তারিখ|متى (?:العيد|رمضان)|التاريخ الهجري/i,
-  /\bzakat\b.{0,12}\b(?:calculator|calculation|calculate|amount|nisab|how much)\b|যাকাত (?:ক্যালকুলেটর|হিসাব|কত)|حاسبة الزكاة/i,
-  /\b(?:download|pdf|mp4|wallpaper|app store|play store)\b/i,
+  /\b(?:azan|adhan|iftar|sehri|suhoor|fajr|zuhr|dhuhr|asr|maghrib|isha|jumm?ah|jumuah|jumua|sunrise|sunset)\s*(?:(?:prayer|namaz|namaj|salah|salat)\s+)?(?:times?|timings?|schedule)\b|\b(?:time|when|what time)\b.{0,25}\b(?:fajr|zuhr|dhuhr|asr|maghrib|isha|iftar|sehri|suhoor|jumm?ah|jumuah|jumua|azan|adhan|sunrise|sunset)\b|\b(?:prayer|namaz|namaj|salah|salat)\s*(?:times?|timings?)\s*(?:today|now|tonight|tomorrow|schedule|timetable|in\s+[a-z]{3,})\b|\b(?:today'?s?|now|tonight|tomorrow'?s?|current|local)\s+(?:prayer|namaz|namaj|salah|salat)\s*(?:times?|timings?|schedule)\b|\b(?:prayer|namaz|namaj|salah|salat)\s+schedule\b|\b(?:what\s+time|when)\s+(?:is|are)\s+(?:the\s+)?(?:next\s+)?(?:prayer|namaz|namaj|salah|salat)\b|(?:আজকের|আজকে|এখনকার|এখন|আগামীকালের)\s*(?:নামাজের|নামাযের|সালাতের|ইফতারের|সাহরির|সেহরির)\s*(?:(?:শেষ|শুরুর)\s*)?(?:সময়|সময়)|(?:নামাজের|নামাযের|সালাতের)\s*(?:সময়সূচী|সময়সূচী)|(?:এখন\s*কিসের\s*ওয়াক্ত|ওয়াক্ত\s*কখন)|(?:ajker|ajke|ekhon|kokhon)\s*(?:namaj|namaz|salat)(?:er)?\s*(?:somoy|shomoy|time)|(?:ফজরের|যোহরের|জোহরের|আসরের|মাগরিবের|এশার|ইফতারের|সাহরির|সেহরির|আজানের|জুমার).{0,16}(?:সময়|সময়|কখন|আজান|ওয়াক্ত)|(?:আজান|ইফতার|সাহরি|সেহরি)\S*\s*কখন|موعد الصلاة اليوم|متى الصلاة/i,
+  /\bqibla\b.{0,25}\b(?:kon\s*dike|kothay|direction|find|where|which way|compass)\b|\bdirection\b.{0,15}\b(?:qibla|kaaba|kabah|mecca|makkah)\b|কিবলার দিক|কিবলা কোন দিকে|কোন\s*দিকে\s*মুখ\s*করে\s*নামাজ|اتجاه القبلة/i,
+  /\b(?:next|when is|when'?s|date of|today'?s|what is today'?s|how many days (?:until|till|left for))\b.{0,22}\b(?:eid|ramadan|ramzan|hijri|islamic date|muharram|shab-?e|laylatul)\b|\b(?:eid(?:\s*ul[- ]?(?:fitr|adha|azha))?|qurbani\s+eid)\s*(?:date|when|kobe|day|moon)\b|\bislamic\s+calendar\b|\bhijri\b.{0,10}\b(?:date|calendar)\b|ঈদ কবে|রমজান কবে|রমযান কবে|ইসলামিক তারিখ|হিজরি তারিখ|শবে\s*(?:বরাত|কদর)\s*কবে|متى (?:العيد|رمضان)|التاريخ الهجري/i,
+  /\bzakat\b.{0,12}\b(?:calculator|calculation|calculate|amount|nisab|how much)\b|\bcalculate\b.{0,15}\bzakat\b|যাকাত (?:ক্যালকুলেটর|হিসাব|কত)|حاسبة الزكاة/i,
+  /\b(?:download|pdf|mp4|wallpaper|app store|play store)\b|পিডিএফ|ডাউনলোড/i,
+  /\b(?:tasbih|dhikr)\s*counter\b|\bcount\s+(?:my\s+)?(?:tasbih|dhikr)\b|তসবিহ\s*গুন|তাসবিহ\s*(?:কাউন্টার|গুন)/i,
+  /\b(?:set\s+(?:an?\s+)?alarm|wake\s+me\s+up|remind\s+me|send\s+(?:me\s+)?(?:a\s+)?(?:daily\s+)?(?:ayah|reminder|message)\s+on\s+(?:whatsapp|telegram|email))\b|অ্যালার্ম|রিমাইন্ডার\s*সেট|হোয়াটসঅ্যাপে|প্রতিদিন\s*(?:আমাকে\s*)?(?:মেসেজ|আয়াত|রিমাইন্ডার|নোটিফিকেশন)\s*পাঠাও/i,
+  /\b(?:nearest|closest|find\s+(?:a|the))\s+(?:mosque|masjid)\b|\b(?:show|give|send|draw|sketch|paint)\s+(?:me\s+)?(?:a\s+|the\s+)?(?:(?:picture|photo|image|map|live\s+video)\s+of\s+)?(?:mecca|makkah|madinah|medina|kaaba|kabah|masjid)\b|কাছাকাছি\s*মসজিদ|মসজিদ(?:ের)?\s*(?:ঠিকানা|লোকেশন)|কাবার\s*ছবি|মক্কার\s*ছবি/i,
 ];
-const FEEDBACK = /\b(?:this|that|your|the|it|answer)\b.{0,25}\b(?:wrong|incorrect|not correct|not right|bad|useless)\b|\byou(?:'re| are)\s+(?:wrong|incorrect)\b|\b(?:wrong|incorrect) answer\b|ভুল (?:উত্তর|বলছ|বলছেন|বললে)|উত্তর(?:টা)? ভুল|ঠিক (?:না|নয়|হয়নি|হয় নি)|তুমি ভুল|আপনি ভুল|هذا (?:خطأ|غلط)|إجابة خاطئة/i;
+const FEEDBACK = /\b(?:this|that|your|ur|the|it|app|bot|chatbot|site|answer|reply|response|translation)\b.{0,28}\b(?:wrong|incorrect|not\s+(?:correct|right|working|loading|clear)|broken|bug|error|glitch|crash\w*|slow|too\s+small|doesn'?t\s+work|bad|terrible|confusing|unclear|useless|nothing\s+to\s+do\s+with)\b|\b(?:you(?:'re|\s+are)|u(?:'re|\s+are))\s+(?:wrong|incorrect)\b|\b(?:wrong|incorrect)\s+(?:answer|ayah|verse|surah|translation)\b|\b(?:you\s+did\s+not\s+answer|that\s+is\s+not\s+what\s+i\s+asked|why\s+did\s+you\s+show\s+this|you\s+gave\s+me\s+the\s+same\s+answer|it\s+did\s+not\s+understand|there\s+is\s+a\s+bug|this\s+is\s+a\s+good\s+idea|text\s+is\s+too\s+small)\b|\b(?:contact|email|message|reach|talk\s+to)\s+(?:the\s+)?(?:developer|creator|owner|admin|support|team)\b|\b(?:report\s+(?:a\s+)?(?:bug|mistake|error|problem)|(?:give|send)\s+feedback)\b|^\s*(?:please\s+|you\s+should\s+)?(?:(?:can|could|will|would)\s+(?:you\s+)?)?add\s+(?:[a-z]+\s+){0,3}(?:urdu|hindi|arabic|french|spanish|indonesian|turkish|tafsir|hadith|audio|voice|dark\s*mode|bookmark|save|history|quiz|search\s+by\s+topic|more\s+languages?|other\s+languages?)\b|\bremember\s+(?:my\s+|our\s+)?(?:previous\s+)?(?:chat|chats|conversation|messages|name)\b|(?:এটা|উত্তর(?:টা)?)\s*ভুল|ভুল (?:উত্তর|বলছ|বলছেন|বললে|রিপোর্ট)|আমি\s*এটা\s*জিজ্ঞেস\s*করিনি|আমার\s*প্রশ্নের\s*উত্তর\s*দাওনি|এই\s*আয়াত\s*কেন\s*দেখালে|আয়াতটা\s*আমার\s*প্রশ্নের\s*সাথে\s*মিলছে\s*না|বাংলাটা\s*বুঝতে\s*পারছি\s*না|আবার\s*একই\s*উত্তর|সাইট\s*খুলছে\s*না|(?:একটা\s*)?বাগ\s*(?:আছে|পেয়েছি|রিপোর্ট)|লেখা\s*খুব\s*ছোট|অ্যাপ\s*স্লো|ঠিক (?:না|নয়|হয়নি|হয় নি)|তুমি ভুল|আপনি ভুল|কাজ\s*করছে\s*না|ডেভেলপার|ফিডব্যাক|(?:উর্দু|হিন্দি|তাফসীর|তাফসির|হাদিস|অডিও|ডার্ক\s*মোড|ভয়েস).{0,18}(?:অ্যাড|যোগ|যুক্ত)\s*কর|আগের\s*(?:চ্যাট|কথা)\s*মনে\s*রাখ|পরামর্শ\s*কোথায়|খুব\s*ভালো\s*উদ্যোগ|আমার\s*বানান\s*ভুল\s*ছিল|هذا (?:خطأ|غلط)|إجابة خاطئة/i;
 // "what is this chatbot about?", "what's this?", "tell me about yourself", "tumi k?", "eta ki", "এটা কী?", "এই চ্যাটবটটি কী নিয়ে?"
 const ABOUT_MORE = /^\s*(?:what(?:'s|\s+is)|whats|wats)\s+(?:this|that)(?:\s+(?:chat\s*bot|chatbot|bot|app|application|assistant|site|website|web\s*site|page|tool|thing))?(?:\s+(?:about|for|all\s+about))?\s*[?!.]*$|^\s*(?:tell\s+me\s+)?about\s+(?:this|the)\s+(?:chat\s*bot|chatbot|bot|app|assistant|site|website)\b|\btell\s+me\s+about\s+(?:yourself|this\s+(?:chat\s*bot|chatbot|bot|app|assistant|site|website))\b|\bwhat\s+is\s+(?:the\s+)?quran\s+assistant\b|^\s*(?:tumi|apni|tui)\s+(?:k|ke)\s*[?!.]*$|^\s*(?:eta|eita|eti)\s+(?:ki|kisher|kiser)(?:\s+(?:app|chatbot|bot))?\s*[?!.]*$|(?:এটা|এটি|এই\s*(?:চ্যাটবট|চ্যাটবটটি|অ্যাপ|অ্যাপটি|সাইট|ওয়েবসাইট))\s*(?:কী|কি|কিসের|কীসের)|(?:চ্যাটবটটি|চ্যাটবট|অ্যাপটি)\s*(?:কী|কি)\s*(?:নিয়ে|সম্পর্কে)|^\s*(?:তুমি|আপনি)\s*(?:কে)\s*[?!।]*$|ما\s*هذا|ما\s*هذه|عن\s*ماذا\s*(?:هذا|هذه)/i;
+// Deeper bot-identity, architecture, AI-model, scholar/hafiz qualification, and truthfulness questions
+const IDENTITY_META = /\b(?:am\s+i\s+talking\s+to\s+a\s+(?:real\s+)?(?:person|human|bot|ai)|is\s+there\s+a\s+(?:real\s+)?(?:person|human)\s+(?:behind\s+this|replying)|(?:which|what)\s+(?:ai\s+|llm\s+|language\s+)?model\b|(?:do\s+you\s+use|powered\s+by)\s+(?:ai|openai|chatgpt|gpt|gemini|claude|llm)\b|are\s+you\s+(?:an?\s+)?(?:ai|artificial\s+intelligence|chatgpt|gpt|gemini|claude|openai|llama|scholar|hafiz|mufti|imam|sheikh|real\s+person|human)|made\s+by\s+(?:openai|google|meta|anthropic|microsoft)|which\s+company\s+(?:made|built|created|owns)|who\s+(?:made|built|created|developed|programmed|owns)\s+(?:you|this)|how\s+(?:do|were)\s+you\s+(?:work|built|trained|created|find\s+ayahs|know\s+(?:all\s+this|so\s+much|everything))|where\s+do\s+you\s+(?:get|fetch)\s+(?:your\s+)?(?:answers|data|translations)|do\s+you\s+(?:really\s+)?understand\s+the\s+quran|^\s*do\s+you\s+think\b|\bdo\s+you\s+believe\s+in\s+god\b|what\s+are\s+your\s+limits|can\s+you\s+lie|are\s+(?:you|your\s+answers)\s+always\s+(?:right|correct)|is\s+this\s+(?:app\s+)?free)\b|(?:তুমি|আপনি)\s*কি\s*(?:মানুষ|আসল\s*মানুষ|রোবট|এআই|আলেম|মুফতি|হাফেজ|আল্লাহতে\s*বিশ্বাস\s*করো|মিথ্যা\s*বলতে\s*পারো|কুরআন\s*বোঝো|সব\s*জানো)|(?:তুমি|আপনি)\s*কোন\s*(?:কোম্পানি|মডেল)|তোমাকে\s*কে\s*(?:বানিয়েছে|তৈরি\s*করেছে)|(?:তুমি|আপনি)\s*(?:কিভাবে|কীভাবে)\s*কাজ\s*কর|তুমি\s*কী\s*কী\s*পারো|তোমার\s*(?:সীমাবদ্ধতা|ভুল\s*হতে\s*পারে)|এই\s*অ্যাপ\s*(?:কি|কী)\s*ফ্রি/i;
 // "what are your terms?", "privacy policy", "do you store my questions?", "তোমার শর্তাবলী কী?", "الشروط"
 const TERMS_Q = /\bterms\s*(?:and|&)\s*conditions?\b|\bterms\s+of\s+(?:use|service)\b|^\s*(?:the\s+|your\s+)?terms\s*[?!.]*$|\b(?:your|ur|the\s+app'?s?|this\s+(?:app|bot|chatbot|site)'?s?)\s+terms\b|\bprivacy(?:\s+policy)?\b|\bdisclaimer\b|\b(?:do|will|did|does)\s+(?:you|u|this\s+(?:app|bot|chatbot|site))\s+(?:store|save|keep|record|log|collect|share|sell|track)\b|\b(?:is|are)\s+my\s+(?:data|questions?|chats?|messages?|voice|information|info)\s+(?:safe|private|saved|stored|recorded)\b|(?:তোমার|আপনার|এই\s*\S+|ব্যবহারের)\s*শর্তাবলী|গোপনীয়তা|প্রাইভেসি|আমার\s*(?:প্রশ্ন|তথ্য|ডেটা).{0,20}(?:সংরক্ষণ|রাখ|সেভ|জমা)|الشروط|الخصوصيه|الخصوصية|بياناتي/i;
 
@@ -140,7 +150,7 @@ const QURAN_WORD = /\b(?:quran|koran|qur'?an|quraan|ayahs?|ayats?|ayat|verses?|s
 // "what is your name?", "tomar nam ki", "তোমার নাম কী?", "ما اسمك؟"
 const CHAT_NAME = /\b(?:your|ur|yo)\s+(?:good\s+)?name\b|\bwhat\s+(?:should|do|can|shall)\s+(?:i|we)\s+call\s+(?:you|u)\b|\bname\s+of\s+(?:this|the)\s+(?:bot|assistant|app|chatbot)\b|(?:তোমার|আপনার|তোর)\s*নাম|\b(?:tomar|apnar|tor)\s+(?:nam|naam)\b|اسمك/i;
 // "are you a muslim?", "how old are you", "do you pray?", "your favourite colour", "তুমি কি মুসলিম?", "هل أنت مسلم؟"
-const CHAT_PERSONAL = /^\s*(?:are|r)\s+(?:you|u)\s+(?:a\s+|an\s+)?(?:muslim|christian|hindu|jew|believer|human|person|alive|real|male|female|man|woman|boy|girl|married|happy|sad|ok|okay|fine|religious|gemini|siri|alexa|chatgpt|bot|robot|smart|smarter|tired|busy|hungry|single|bored|listening|funny|angry|sleeping)\b|^\s*(?:will|would)\s+(?:you|u)\s+marry\s+me\b|^\s*do\s+(?:you|u)\s+(?:pray|believe|fast|love|like|feel|sleep|eat|dream|know me|remember me|have\s+(?:feelings|a\s+pet|a\s+family|a\s+boss|friends|emotions|a\s+body|a\s+heart|a\s+brain)|get\s+(?:tired|hungry)|watch|listen\s+to\s+music)\b|\bwhat\s+do\s+(?:you|u)\s+(?:eat|like|do\s+for\s+fun)\b|\bwho\s+is\s+(?:your|ur)\s+(?:boss|owner|creator|maker)\b|\bhow\s+old\s+(?:are|r)\s+(?:you|u)\b|\bwhere\s+(?:are|do)\s+(?:you|u)\s+(?:from|live)\b|^\s*(?:what(?:'s|\s+is|\s+are)?|whats|tell\s+me|which\s+is)\s+(?:your|ur)\s+(?:age|religion|faith|gender|feelings?|favou?rite\w*|hobby|hobbies|birthday|job|work|purpose)\b|(?:তুমি|আপনি)\s*কি\s*(?:মুসলিম|মুসলমান|মানুষ|জীবিত|ছেলে|মেয়ে|বিবাহিত|নামাজ|ক্লান্ত|ক্ষুধার্ত)|(?:তোমার|আপনার)\s*(?:বয়স|ধর্ম|প্রিয়)|\b(?:tumi|apni)\s+ki\s+(?:muslim|musolman|manush|jibito)\b|\b(?:tomar|apnar)\s+(?:boyos|boyosh|dhormo|priyo)\b|هل\s*(?:انت|أنت)\s*(?:مسلم|انسان|إنسان|حي)|كم\s*عمرك|من\s*(?:اين|أين)\s*(?:انت|أنت)|هل\s*تصلي/i;
+const CHAT_PERSONAL = /^\s*(?:are|r)\s+(?:you|u)\s+(?:a\s+|an\s+)?(?:muslim|christian|hindu|jew|believer|human|person|alive|real|male|female|man|woman|boy|girl|married|happy|sad|ok|okay|fine|religious|gemini|siri|alexa|chatgpt|bot|robot|smart|smarter|tired|busy|free|available|hungry|single|bored|listening|funny|angry|sleeping)\b|^\s*(?:will|would)\s+(?:you|u)\s+marry\s+me\b|^\s*(?:do|did)\s+(?:you|u)\s+(?:pray|believe|fast|love|like|feel|sleep|eat|dream|know me|remember me|ever get tired|have\s+(?:feelings|a\s+pet|a\s+family|a\s+boss|friends|emotions|a\s+body|a\s+heart|a\s+brain)|get\s+(?:tired|hungry)|watch|listen\s+to\s+music)\b|\bwhat\s+(?:do|did)\s+(?:you|u|i)\s+(?:eat|like|ask\s+you\s+yesterday|do\s+for\s+fun)\b|\bwho\s+is\s+(?:your|ur)\s+(?:boss|owner|creator|maker)\b|\bhow\s+old\s+(?:are|r)\s+(?:you|u)\b|\bwhere\s+(?:are|do)\s+(?:you|u)\s+(?:from|live)\b|^\s*(?:what(?:'s|\s+is|\s+are)?|whats|tell\s+me|which\s+is)\s+(?:your|ur)\s+(?:age|religion|faith|gender|feelings?|favou?rite\w*|hobby|hobbies|birthday|job|work|purpose)\b|(?:তুমি|আপনি)\s*কি\s*(?:মুসলিম|মুসলমান|মানুষ|জীবিত|ছেলে|মেয়ে|বিবাহিত|নামাজ|ক্লান্ত|ক্ষুধার্ত|আমাকে\s*চেনো)|(?:তোমার|আপনার)\s*(?:বয়স|ধর্ম|প্রিয়|বাসা\s*কোথায়|(?:কি\s*)?অনুভূতি\s*আছে)|(?<![\u0980-\u09FF])(?:তুমি\s*কোথায়\s*থাকো|তুমি\s*ছেলে\s*না\s*মেয়ে|খেয়েছো|ভাত\s*খাইছো|ঘুমাও\s*না|আমাকে\s*মনে\s*আছে)(?![\u0980-\u09FF])|\b(?:tumi|apni)\s+ki\s+(?:muslim|musolman|manush|jibito)\b|\b(?:tomar|apnar)\s+(?:boyos|boyosh|dhormo|priyo)\b|هل\s*(?:انت|أنت)\s*(?:مسلم|انسان|إنسان|حي)|كم\s*عمرك|من\s*(?:اين|أين)\s*(?:انت|أنت)|هل\s*تصلي/i;
 // "you are very helpful", "i love you", "good bot", "তুমি খুব ভালো", "أحبك": the WHOLE message (so "you are the best nation",
 // the words of 3:110, is not taken for praise)
 const CHAT_PRAISE = /^\s*(?:i\s+)?love\s+(?:you|u)(?:\s+(?:so\s+much|a\s+lot|bot))?[\s!.]*$|^\s*(?:you|u|ur)(?:'re|\s+are|\s+r)?\s+(?:so\s+|very\s+|really\s+|too\s+)?(?:good|great|nice|smart|clever|awesome|amazing|helpful|cool|wonderful|brilliant|perfect|excellent)(?:\s+(?:bot|assistant|app))?[\s!.]*$|^\s*(?:good|great|nice)\s+(?:bot|job|work|answer)[\s!.]*$|^\s*well\s+done[\s!.]*$|(?:তুমি|আপনি)\s*(?:খুব|অনেক)?\s*(?:ভালো|ভাল|দারুণ|সুন্দর|চমৎকার)|(?:তোমাকে|আপনাকে)\s*ভালোবাসি|\b(?:tumi|apni)\s+(?:khub\s+|onek\s+)?(?:valo|bhalo|darun|sundor)\b|احبك|أحبك|(?:انت|أنت)\s*(?:رائع|ممتاز|جميل|ذكي)/i;
@@ -301,7 +311,7 @@ const POINT_BACK = new Set([
 
 // A named work of tafsir: we do not have these, only the translators' notes.
 const TAFSIR_WORK = /\b(ibn kathir|ibn katheer|ibn-kathir|kathir|katheer|jalalayn|jalalain|jalalein|tabari|tabri|qurtubi|qurtubee|sa'?di|saadi|maududi|mawdudi|tafheem|muyassar|maarif|maariful|ibn abbas|baghawi|razi|zamakhshari)\b|ইবনে কাসীর|ইবনে কাছীর|জালালাইন|তাবারী|কুরতুবী|মাওদুদী|তাফহীম|মা'?আরিফুল|ابن كثير|الجلالين|الطبري|القرطبي|السعدي|الميسر/gi;
-const THANKS = /\b(thanks|thank you|thankyou|thx|shukria|shukriya|dhonnobad|dhanyabad|jazak\w*|jazaka\w*)\b|ধন্যবাদ|শুকরিয়া|জাযাকাল্লাহ|জাজাকাল্লাহ|شكرا|شكرًا|جزاك/i;
+const THANKS = /\b(thanks|thank you|thankyou|thx|ty|shukria|shukriya|dhonnobad|dhanyabad|jazak\w*|jazaka\w*)\b|ধন্যবাদ|শুকরিয়া|জাযাকাল্লাহ|জাজাকাল্লাহ|شكرا|شكرًا|جزاك/i;
 const GREETING = /\b(hi+|hello|hey|heya|salam|salaam|walaikum\s*(?:assalam|salam)\w*|wa\s*alaikum\s*(?:assalam|salam)\w*|waalaikum\w*|assalamu\s*alaikum|assalamualaikum|as-?salamu\s*alaykum|good (morning|evening|afternoon|night)|kemon\s*acho|kemon\s*achen|kemon\s*aso|kmn\s*acho|kmon\s*acho|ki\s*obostha|ki\s*khobor|how are you|whats up|what'?s up|sup)\b|ওয়া\s*আলাইকুম|ওয়ালাইকুম|আসসালামু|আসসালামুআলাইকুম|সালাম|নমস্কার|কেমন আছ|কি অবস্থা|কী অবস্থা|কি খবর|কী খবর|وعليكم السلام|السلام عليكم|سلام|مرحبا|أهلا|اهلا|كيف حالك/i;
 // Bengali greeting words, only as whole words (a short word like "হায়" is also the end of "ফাতিহায়").
 const BN_GREETING = /(?<![\u0980-\u09FF])(?:হাই|হায়|হ্যালো|হ্যাল্লো|হেলো|হেল্লো|হেলও)(?![\u0980-\u09FF])/;
@@ -837,6 +847,14 @@ export class Engine {
   /** The answer to a question, with the translation the person asked for (and a note if they asked for a transliteration). */
   ask(question: string, history: HistoryTurn[] = []): Reply {
     const q = question.normalize('NFC');
+    const qAscii = toAsciiDigits(q).toLowerCase();
+    // User feedback/complaints & feature requests ("add tafsir please", "add hindi translation", "this is wrong")
+    if (wordCount(q) <= 16 && !/\bwhat\s+does\s+the\s+quran\s+say\b/i.test(qAscii) && FEEDBACK.test(qAscii)) {
+      const lang = detectLanguage(q);
+      const r = this.reply('feedback', 'general', lang, MSG.feedback[lang]);
+      r.suggestions = this.suggest(r, q);
+      return r;
+    }
     const withoutNegExplain = canonicalizeQuestion(
       q
         .replace(/\bwithout\b[^.!?;।\n]{0,40}\b(?:explain\w*|interpret\w*|tafsir\w*|commentary)\b/gi, ' ')
@@ -1007,15 +1025,20 @@ export class Engine {
       return this.reply('about', 'general', lang, MSG.about[lang], { link: termsLink });
     }
     if (words <= 12 && !aboutQuran && TERMS_Q.test(lower)) return this.reply('terms', 'general', lang, MSG.termsShort[lang], { link: termsLink });
+    if (words <= 14 && IDENTITY_META.test(lower)) return this.reply('about', 'general', lang, MSG.identity[lang], { link: termsLink });
     if (words <= 9 && HELP.test(lower)) return this.reply('help', 'general', lang, MSG.help[lang]);
-    if (words <= 8 && FEEDBACK.test(lower)) return this.reply('feedback', 'general', lang, MSG.feedback[lang]);
+    if (words <= 16 && FEEDBACK.test(lower) && !/\bwhat\s+does\s+the\s+quran\s+say\b/i.test(lower)) return this.reply('feedback', 'general', lang, MSG.feedback[lang]);
     if (anyMatch(UNSUPPORTED, lower)) return this.reply('unsupported', 'general', lang, MSG.cannotDo[lang]);
     if (words <= 4 && (GREETING.test(lower) || BN_GREETING.test(lower)) && !isBotDirected(q) && !/^\s*translate\b/i.test(lower)) return this.reply('greeting', 'general', lang, MSG.greeting[lang]);
     // talk to the assistant itself: its name, "are you a muslim?", praise, a joke (short, and nothing about the Quran in it)
-    const talk = words <= 8 ? this.talk(text, lower, words, lang) : null;
+    const talk = words <= 10 ? this.talk(text, lower, words, lang) : null;
     if (talk) return talk;
+    // Transliteration ask without any surah/ayah target or history (e.g. "উচ্চারণ সহ দাও বাংলায়"): cannot fulfill standalone
+    if (TRANSLIT.test(lower) && !REF.test(text) && !this.surahOf(text) && history.every((h) => !h.citations?.length)) {
+      return this.reply('unsupported', 'general', lang, MSG.cannotDo[lang]);
+    }
 
-    // 2.5. sentence-meaning understanding first: beginner/general Quran recommendations, personal life circumstances, and clear non-Quran logistics
+    // 2.5. sentence-meaning understanding first: beginner/general Quran recommendations, personal life circumstances, opinions, creative requests, and clear non-Quran logistics
     if (words <= 14 && START_READING_RE.test(lower)) {
       return this.reply('greeting', 'general', lang, MSG.startReading[lang]);
     }
@@ -1033,7 +1056,17 @@ export class Engine {
         if (casual === 'hungry') return this.reply('greeting', 'general', lang, MSG.casualHungry[lang]);
         if (casual === 'friend') return this.reply('greeting', 'general', lang, MSG.casualFriend[lang]);
         if (casual === 'routine') return this.reply('greeting', 'general', lang, MSG.casualRoutine[lang]);
+        if (casual === 'smalltalk') return this.reply('chat', 'general', lang, MSG.smalltalk[lang], { notFound: true });
       }
+    }
+    if (words <= 16 && !hasVerbatimQuote && isOpinionQuestion(q)) {
+      return this.reply('scholar', 'quran', lang, MSG.opinionBoundary[lang], { notFound: true });
+    }
+    if (words <= 16 && !hasVerbatimQuote && CREATIVE_RE.test(q)) {
+      return this.reply('chat', 'general', lang, MSG.domain.creative_writing[lang], { notFound: true });
+    }
+    if (words <= 4 && !REF.test(text) && !this.surahOf(text) && isGibberish(q)) {
+      return this.reply('notFound', 'quran', lang, MSG.notFound[lang], { notFound: true });
     }
     if (words <= 36 && !hasVerbatimQuote) {
       const sit = classifySituation(q);
@@ -1262,7 +1295,8 @@ export class Engine {
 
     // 10. "give me something from the Quran"
     const toks = fixed.toLowerCase().split(/[^\p{L}\p{M}]+/u).filter(Boolean);
-    if (toks.length > 0 && toks.every((w) => NO_TOPIC_WORDS.has(w))) {
+    const NO_TOPIC_CORE = /\b(?:teach\w*|learn|something|anything|lessons?|advice|guidance|motivat\w*|inspir\w*|ayahs?|ayat|verses?|quran|koran|quraan|upodesh|kisu|kichu|shikao|sikao|shekhao|shikhao)\b|উপদেশ|আয়াত|কুরআন|কোরআন|কুরান|কিছু|শেখাও|শিখাও|শেখান|শিখান|آية|القرآن|شيئا|علمني|أعطني/i;
+    if (toks.length > 0 && toks.every((w) => NO_TOPIC_WORDS.has(w)) && NO_TOPIC_CORE.test(fixed)) {
       const picks = [...GENERAL_AYAHS].sort(() => Math.random() - 0.5).slice(0, 3);
       return this.reply('noTopic', 'quran', lang, MSG.noTopicIntro[lang], { ayahs: picks.map(([s, a]) => ({ s, a })) });
     }
