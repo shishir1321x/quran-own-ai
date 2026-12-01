@@ -25,8 +25,8 @@ const atStart = (s: string) => new RegExp(`^(?:${src(s)})(?=\\s|$)`, 'u');
 const RAHMA = String.raw`(?:\s+(?:wa\s*)?rahmatullah\w*(?:\s+(?:wa\s*)?barakatuh\w*)?|\s+ওয়া\s*রাহমাতুল্লাহ\S*(?:\s+ওয়া\s*বারাকাতুহ\S*)?|\s+ورحمه\s*الله(?:\s+وبركاته)?)?`;
 const OPENERS: Array<[RegExp, Opener]> = [
   // the answer to a salam ("walaikum assalam"): no salam back, just welcome
-  [atStart(String.raw`(?:(?:wa\s*)?(?:alaikum|alaykum|alaikom)\s*(?:as+)?\s*salam\w*|w?a+laikum\w*(?:\s+(?:as+|us+)?\s*salam\w*)?|wa\s+alaikumus\s*salam|(?:ওয়া\s*)?(?:আলাইকুম|ওয়ালাইকুম)\S*(?:\s+\S*সালাম\S*)?|و?عليكم\s*السلام)` + RAHMA), 'welcome'],
-  [atStart(String.raw`(?:as+\s*s?alamu?\s*(?:a?la[iy]kum|alaikom|alikum)|as+alamu?alaikum|salamu?\s*alaikum|salam|salaam|slm|peace\s+be\s+(?:upon|with|on)\s+(?:you|u)(?:\s+all)?|আস+সালামু\s*আলাইকুম|আসসালামুআলাইকুম|আস্সালামু\s*আলাইকুম|সালাম|السلام\s*عليكم|سلام\s*عليكم|السلام|سلام)` + RAHMA), 'salam'],
+  [atStart(String.raw`(?:(?:wa\s*)?(?:a?l[ae]+[iy]?[kq](?:u|oo?|ou)m)\s*(?:as+)?\s*salam\w*|w?a+l[ae]+[iy]?[kq](?:u|oo?|ou)m(?:\s+(?:as+|us+)?\s*salam\w*)?|wa\s+a?l[ae]+[iy]?[kq](?:u|oo?|ou)mus\s*salam|(?:ওয়া\s*)?(?:আলাইকুম|ওয়ালাইকুম)\S*(?:\s+\S*সালাম\S*)?|و?عليكم\s*السلام)` + RAHMA), 'welcome'],
+  [atStart(String.raw`(?:(?:as+|us+)\s*s?ala+m(?:u|un|o)?\s*a?l[ae]+[iy]?[kq](?:u|oo?|ou)m|as+ala+m(?:u|o)?\s*a?l[ae]+[iy]?[kq](?:u|oo?|ou)m|s?ala+m(?:u|un|o)?\s+a?l[ae]+[iy]?[kq](?:u|oo?|ou)m|salam|salaam|slm|peace\s+be\s+(?:upon|with|on)\s+(?:you|u)(?:\s+all)?|আস+সালামু\s*আলাইকুম|আসসালামুআলাইকুম|আস্সালামু\s*আলাইকুম|সালাম|السلام\s*عليكم|سلام\s*عليكم|السلام|سلام)` + RAHMA), 'salam'],
   [atStart(String.raw`hi+|hello+|helo|hey+|heya|hallo|hlw|hlo|yo|হাই|হ্যালো|হ্যাল্লো|হেলো|হেল্লো|হেলও|হায়|مرحبا|اهلا|هلا|هاي`), 'hello'],
   [atStart(String.raw`good\s*morning|gm|(?:shuvo|subho|shubho|suvo)\s*(?:sokal|shokal)|শুভ\s*সকাল|সুপ্রভাত|صباح\s*الخير|صباح\s*النور`), 'morning'],
   [atStart(String.raw`good\s*afternoon|শুভ\s*অপরাহ্ন|শুভ\s*দুপুর`), 'afternoon'],

@@ -78,11 +78,14 @@ describe('the person\'s answer', () => {
 
 describe('greetings, goodbyes and small words', () => {
   it('salam is answered with salam; "walaikum assalam" with a welcome', () => {
-    expect(says('assalamu alaikum').answer).toMatch(/^Wa alaikum assalam wa rahmatullah! Welcome/);
+    for (const q of ['assalamu alaikum', 'as salamu alaikum', 'as salamu alaiqum', 'assalamu alaiqum', 'as salamu alayqum', 'salamu alaiqum', 'asalamo alaiqum']) {
+      expect(says(q), q).toMatchObject({ kind: 'greeting', ayahs: [] });
+      expect(says(q).answer, q).toMatch(/^Wa alaikum assalam wa rahmatullah! Welcome/);
+    }
     expect(says('peace be upon you').answer).toMatch(/^Wa alaikum assalam/);
     expect(says('আসসালামু আলাইকুম').answer).toMatch(new RegExp(`^${nfc('ওয়া আলাইকুমুস সালাম')}`));
     expect(says('السلام عليكم ورحمة الله').answer).toMatch(/^وعليكم السلام/);
-    for (const q of ['walaikum assalam', 'ওয়ালাইকুম আসসালাম', 'وعليكم السلام']) {
+    for (const q of ['walaikum assalam', 'walaiqum assalam', 'ওয়ালাইকুম আসসালাম', 'وعليكم السلام']) {
       expect(says(q).kind, q).toBe('greeting');
       expect(says(q).answer, q).not.toMatch(new RegExp(nfc('alaikum assalam|আলাইকুমুস|وعليكم')));
     }
